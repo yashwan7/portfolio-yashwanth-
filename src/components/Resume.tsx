@@ -62,7 +62,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           {/* PDF Viewer */}
           <div className="flex-1 bg-black overflow-hidden relative">
             <iframe
-              src={`${PERSONAL_INFO.resumeUrl}?v=20261101`}
+              src={`${PERSONAL_INFO.resumeUrl}?v=20261115`}
               title="Yashwanth S N Resume PDF"
               className="w-full h-full border-0"
             />
@@ -72,7 +72,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           <div className="p-3 border-t border-white/10 bg-black/60 flex items-center justify-between text-xs font-mono text-slate-400">
             <span>Yashwanth S N — Resume (Updated Nov 2026)</span>
             <a
-              href={`${PERSONAL_INFO.resumeUrl}?v=20261101`}
+              href={`${PERSONAL_INFO.resumeUrl}?v=20261115`}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white flex items-center gap-1 transition-colors"
@@ -95,7 +95,7 @@ export const ResumeSection: React.FC<{ onOpenModal: () => void }> = ({ onOpenMod
     'Cloud & Infrastructure: Docker, Kubernetes, Redis, Linux',
     'AI & Automation: Python, LangChain, Vector RAG',
     '1st Place Winner at HACKFEST 2026 (102 Teams) & MLH Hacktoberfest 2026 Champion',
-    '135+ Algorithmic Problems Solved on LeetCode',
+    '270+ Algorithmic Problems Solved on LeetCode (Rating: 1587)',
   ];
 
   return (

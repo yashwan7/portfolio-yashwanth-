@@ -79,7 +79,7 @@ export const PERSONAL_INFO = {
 };
 
 export const STATS = [
-  { id: 1, label: "LeetCode Solved", value: 135, suffix: "+", highlight: "Problem Solving" },
+  { id: 1, label: "LeetCode Solved", value: 270, suffix: "+", highlight: "Problem Solving" },
   { id: 2, label: "HACKFEST 2026", value: 1, suffix: "st Prize", highlight: "102 Teams" },
   { id: 3, label: "MLH Hackday", value: 1, suffix: "st Prize", highlight: "850+ Participants" },
   { id: 4, label: "EcoSpark 2026", value: 3, suffix: "rd Place", highlight: "Hackathon Podia" },
@@ -162,18 +162,21 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "carbon-mesh",
-    title: "CarbonMesh — Carbon Footprint Tracking & Reduction Platform",
-    shortDescription: "Embedded IoT system & platform for real-time carbon footprint monitoring, environmental telemetry, and sustainability-focused reduction analytics.",
+    title: "CarbonMesh v2 — AI-Powered Carbon Tracking & Reduction",
+    shortDescription: "Offline-first carbon intelligence platform with INT8 TinyML on NXP MCXN236, Qwen3-0.6B Ollama reasoning, and HMAC-SHA256 hash-chained ledger.",
     fullDescription: "Secured 1st Place among 102 teams in the GreenTech & Impact track at HACKFEST 2026 (Season 1), a 24-hour National-Level Hackathon hosted by Sai Vidya Institute of Technology, Bengaluru on October 28–29, 2026. Engineered an end-to-end Carbon Footprint Tracking and Reduction Platform integrating an embedded IoT sensor system for live carbon emission telemetry, carbon accounting, threshold alerting, and data-driven sustainability reduction recommendations.",
     category: "Full Stack",
     techStack: [
-      "Embedded IoT",
-      "C/C++",
+      "Arduino UNO Q",
+      "NXP FRDM-MCXN236",
+      "TinyML",
+      "INT8 Quantization",
+      "Qwen3-0.6B",
+      "Ollama",
+      "Python",
+      "HMAC-SHA256",
       "React.js",
-      "Node.js",
-      "Tailwind CSS",
-      "Hardware Telemetry",
-      "REST APIs"
+      "Tailwind CSS"
     ],
     githubUrl: "https://github.com/yashwan7/Carbon-Mesh",
     liveDemoUrl: "https://izanagi-t3-11-dashboard-9jvgpilse-yashwan7896-7928s-projects.vercel.app",
@@ -188,9 +191,9 @@ export const PROJECTS: Project[] = [
     status: "Hackathon Winner",
     highlights: [
       "1st Place Winners (GreenTech & Impact Track) — Awarded ₹20,000 Cash Prize at HACKFEST 2026 out of 102 teams",
-      "Embedded IoT hardware sensor integration for live environmental emission monitoring",
-      "Automated carbon footprint calculation engine and real-time sustainability analytics dashboard",
-      "Data-driven reduction pathways and action recommendations for sustainable efficiency"
+      "Offline-first carbon intelligence using NXP FRDM-MCXN236 & INT8-quantized TinyML model for local relay-based load control",
+      "Qwen3-0.6B integration through Ollama for AI-driven carbon reduction insights with deterministic validation",
+      "HMAC-SHA256 authentication, monotonic sequence tracking, and SHA-256 hash-chained ledger for tamper-evident records"
     ]
   },
   {
@@ -433,7 +436,7 @@ export const CERTIFICATES: Certificate[] = [
   },
   {
     id: "cert-leetcode-100",
-    title: "135+ LeetCode Milestone & Contest Rating",
+    title: "270+ LeetCode Milestone & Contest Rating (1587)",
     issuer: "LeetCode",
     date: "2026",
     category: "Competitive Coding",
