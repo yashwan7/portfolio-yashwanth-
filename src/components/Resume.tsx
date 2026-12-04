@@ -94,7 +94,7 @@ export const ResumeSection: React.FC<{ onOpenModal: () => void }> = ({ onOpenMod
     'Backend Architecture: Java, Spring Boot, Spring Cloud Gateway',
     'Cloud & Infrastructure: Docker, Kubernetes, Redis, Linux',
     'AI & Automation: Python, LangChain, Vector RAG',
-    '1st Place Winner at HACKFEST 2026 (102 Teams) & MLH Hacktoberfest 2026 Champion',
+    '1st Place at HACKFEST 2026 & MLH Hacktoberfest; Runner-Up at TechSphere 2026',
     '270+ Algorithmic Problems Solved on LeetCode (Rating: 1587)',
   ];
 

@@ -274,10 +274,13 @@ export const PROJECTS: Project[] = [
     liveDemoUrl: "https://ortho-twin.vercel.app/",
     image: "/images/orthotwin-cover.jpg",
     screenshots: [
-      "/images/orthotwin-cover.jpg"
+      "/images/orthotwin-cover.jpg",
+      "/images/cert-techsphere-2026.jpg",
+      "/images/techsphere-2026-stage.jpg"
     ],
     status: "Hackathon Winner",
     highlights: [
+      "Runner-Up Winner at TechSphere 2026 Web-A-Thon (Veritas Society & CSI, JAIN Faculty of Engineering and Technology)",
       "Deep Learning AI CT Segmentation & 3D Bone Reconstruction (PyTorch & VTK)",
       "Vendor-Neutral Implant Library for comparing multiple implant brands in 3D",
       "Interactive Virtual 3D Planning for sizing, alignment & joint positioning",
@@ -333,6 +336,15 @@ export const PROJECTS: Project[] = [
 ];
 
 export const CERTIFICATES: Certificate[] = [
+  {
+    id: "cert-techsphere-2026",
+    title: "Runner-Up Winner — TechSphere 2026 (Inter-College Competition)",
+    issuer: "Veritas Society & CSI, JAIN Faculty of Engineering and Technology",
+    date: "December 2026",
+    category: "Hackathons",
+    thumbnail: "/images/cert-techsphere-2026.jpg",
+    credentialUrl: "https://lnkd.in/p/gtJ-maDt",
+  },
   {
     id: "cert-hackfest-2026",
     title: "1st Place Winner (GreenTech & Impact) — HACKFEST 2026",
@@ -447,6 +459,17 @@ export const CERTIFICATES: Certificate[] = [
 
 export const ACHIEVEMENTS: Achievement[] = [
   {
+    id: "ach-techsphere-2026",
+    title: "Runner-Up Winner — TechSphere 2026",
+    subtitle: "Inter-College Technical Competition (4-Round Challenge)",
+    organization: "Veritas Society & CSI, JAIN Faculty of Engineering and Technology, Bengaluru",
+    date: "December 2026",
+    type: "Competition",
+    description: "Secured the Runner-Up (Winner Podium) position at TechSphere 2026, an inter-college technical competition organized by the Veritas Society and Computer Society of India (CSI) at JAIN Faculty of Engineering and Technology, Bengaluru. Competed across four rounds: TechQuest (DSA, OS & OSI Model), Website Debugging (identifying and fixing code errors), Web-A-Thon (developed OrthoTwin, an AI-powered medical solution for 3D bone reconstruction from CT scans), and CyberTrace (cybersecurity investigation and USB forensics).",
+    image: "/images/techsphere-2026-stage.jpg",
+    link: "https://lnkd.in/p/gtJ-maDt"
+  },
+  {
     id: "ach-hackfest-2026",
     title: "1st Place Winner — HACKFEST 2026 (National Hackathon)",
     subtitle: "GreenTech & Impact Track Champions — ₹20,000 Cash Prize (1st among 102 Teams)",
@@ -521,6 +544,22 @@ export const ACHIEVEMENTS: Achievement[] = [
 ];
 
 export const GALLERY_ITEMS: PhotoGalleryItem[] = [
+  {
+    id: "gal-techsphere-2026",
+    title: "Runner-Up — TechSphere 2026 at JAIN University",
+    category: "Winning Moments",
+    image: "/images/techsphere-2026-stage.jpg",
+    date: "Dec 2026",
+    description: "Holding the TechSphere 2026 Winner certificates at JAIN Faculty of Engineering and Technology, Bengaluru after competing across TechQuest, Website Debugging, Web-A-Thon (OrthoTwin), and CyberTrace."
+  },
+  {
+    id: "gal-cert-techsphere-2026",
+    title: "TechSphere 2026 Winner Certificate",
+    category: "Awards",
+    image: "/images/cert-techsphere-2026.jpg",
+    date: "Dec 2026",
+    description: "Official TechSphere 2026 Winner certificate organized by Veritas Society & Computer Society of India (CSI), Faculty of Engineering and Technology, Jain (Deemed-to-be University)."
+  },
   {
     id: "gal-hackfest-2026",
     title: "1st Prize — HACKFEST 2026 Stage Ceremony",
