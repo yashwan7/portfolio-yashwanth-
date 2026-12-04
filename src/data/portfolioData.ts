@@ -197,6 +197,32 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
+    id: "resilink-grid",
+    title: "RESILINK GRID — RF-Based Wireless Communication System",
+    shortDescription: "RF-based wireless communication system built in 24 hours; 1st Place Winner among 1,550 teams in the Open Innovation Track at Bits2Wave 2026.",
+    fullDescription: "Led Team IZANAGI as Team Lead to 1st Place out of 1,550 teams in the Open Innovation (Hardware) Track at Bits2Wave 2026, a 24-hour National-Level Hackathon organized by IEEE ComSoc, IEEE AP-S & MTT-S at BMS Institute of Technology and Management (BMSIT&M), Bengaluru on November 21–22, 2026. Developed RESILINK GRID, an RF-based wireless communication system, advancing from initial PPT screening into the Top 50 offline finale teams and winning the ₹5,000 cash prize.",
+    category: "Full Stack",
+    techStack: [
+      "RF Wireless Communication",
+      "Hardware Prototype",
+      "Embedded Systems",
+      "Open Innovation"
+    ],
+    githubUrl: "https://github.com/yashwan7",
+    liveDemoUrl: "https://lnkd.in/p/gQPs8Vr5",
+    image: "/images/bits2wave-2026-1st-prize.jpg",
+    screenshots: [
+      "/images/bits2wave-2026-1st-prize.jpg",
+      "/images/cert-bits2wave-2026.jpg"
+    ],
+    status: "Hackathon Winner",
+    highlights: [
+      "1st Place Winner (1/1550 Teams) in the Open Innovation Track at Bits2Wave 2026 (₹5,000 Cash Prize)",
+      "Team Lead of Team IZANAGI, advancing past initial PPT screening into the Top 50 offline finale teams",
+      "Engineered RESILINK GRID, an RF-based wireless communication system built during the 24-hour hackathon at BMSIT&M, Bengaluru"
+    ]
+  },
+  {
     id: "anukool-accessibility-platform",
     title: "ANUKOOL — Adaptive Digital Accessibility Platform",
     shortDescription: "AI-powered multi-modal accessibility platform empowering every citizen with Indic voice AI, adaptive motor interfaces & cognitive simplification.",
@@ -346,6 +372,15 @@ export const CERTIFICATES: Certificate[] = [
     credentialUrl: "https://lnkd.in/p/gtJ-maDt",
   },
   {
+    id: "cert-bits2wave-2026",
+    title: "1st Place Winner (Open Innovation Track) — Bits2Wave 2026",
+    issuer: "IEEE ComSoc, AP-S & MTT-S — BMSIT&M, Bengaluru",
+    date: "November 21–22, 2026",
+    category: "Hackathons",
+    thumbnail: "/images/cert-bits2wave-2026.jpg",
+    credentialUrl: "https://lnkd.in/p/gQPs8Vr5",
+  },
+  {
     id: "cert-hackfest-2026",
     title: "1st Place Winner (GreenTech & Impact) — HACKFEST 2026",
     issuer: "Sai Vidya Institute of Technology, Bengaluru",
@@ -470,6 +505,17 @@ export const ACHIEVEMENTS: Achievement[] = [
     link: "https://lnkd.in/p/gtJ-maDt"
   },
   {
+    id: "ach-bits2wave-2026",
+    title: "1st Place Winner (1/1550 Teams) — Bits2Wave 2026",
+    subtitle: "Open Innovation Track Winner (Team Lead, IZANAGI) — ₹5,000 Cash Prize",
+    organization: "IEEE ComSoc, AP-S & MTT-S — BMSIT&M, Bengaluru",
+    date: "November 21–22, 2026",
+    type: "Hackathon",
+    description: "As Team Lead of Team IZANAGI, led the team to 1st Place out of 1,550 teams in the Open Innovation (Hardware) Track at Bits2Wave 2026, a 24-hour National-Level Hackathon held at BMS Institute of Technology and Management (BMSIT&M), Bengaluru. Developed RESILINK GRID, an RF-based wireless communication system, qualifying through initial PPT screening into the Top 50 teams in the offline finale and winning the ₹5,000 cash prize.",
+    image: "/images/bits2wave-2026-1st-prize.jpg",
+    link: "https://lnkd.in/p/gQPs8Vr5"
+  },
+  {
     id: "ach-hackfest-2026",
     title: "1st Place Winner — HACKFEST 2026 (National Hackathon)",
     subtitle: "GreenTech & Impact Track Champions — ₹20,000 Cash Prize (1st among 102 Teams)",
@@ -559,6 +605,22 @@ export const GALLERY_ITEMS: PhotoGalleryItem[] = [
     image: "/images/cert-techsphere-2026.jpg",
     date: "Dec 2026",
     description: "Official TechSphere 2026 Winner certificate organized by Veritas Society & Computer Society of India (CSI), Faculty of Engineering and Technology, Jain (Deemed-to-be University)."
+  },
+  {
+    id: "gal-bits2wave-2026",
+    title: "1st Place (1/1550 Teams) — Bits2Wave 2026 Winners",
+    category: "Winning Moments",
+    image: "/images/bits2wave-2026-1st-prize.jpg",
+    date: "Nov 22, 2026",
+    description: "Holding the 1st Place Winners cheque of ₹5,000 and certificate for Team IZANAGI in the Open Innovation Track at Bits2Wave 2026 (24-Hour IEEE National-Level Hackathon) at BMSIT&M, Bengaluru."
+  },
+  {
+    id: "gal-cert-bits2wave-2026",
+    title: "Bits2Wave 2026 1st Place Winner Certificate",
+    category: "Awards",
+    image: "/images/cert-bits2wave-2026.jpg",
+    date: "Nov 21–22, 2026",
+    description: "Official Certificate of Achievement for securing 1st Place in the Open Innovation (Hardware) Track at Bits2Wave 2026 organized by IEEE ComSoc, AP-S & MTT-S at BMSIT&M, Bengaluru."
   },
   {
     id: "gal-hackfest-2026",
