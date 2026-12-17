@@ -12,7 +12,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
   return (
     <section id="home" className="pt-20 sm:pt-24 pb-8">
       <div className="w-full">
-        
+
         {/* Banner Image Card with Soft Fades - Inspired by lakshyaworks.dev */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -84,7 +84,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
                 </span>
               </div>
               <p className="opacity-45 text-xs sm:text-sm font-mono mt-0.5">
-                dev • cloud • edge-ai • backend
+                9x hackathon winner • edge-ai &amp; tinyml • backend • cloud
               </p>
             </div>
 
@@ -129,15 +129,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
           className="sm:px-8 px-4 pb-4 pt-6"
         >
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-4" style={{ letterSpacing: '-0.01em' }}>
-            I’m a Computer & Communication Engineering student and a <span className="font-medium text-white">backend-focused</span> engineer from Bangalore, India. I have built scalable microservices, cloud-native applications, and <span className="font-medium text-white">agentic AI systems</span> engineered for resilience and performance.
+            I’m a Computer &amp; Communication Engineering student at KSIT, Bengaluru and a <span className="font-medium text-white">9x National Hackathon Winner</span> leading Team IZANAGI. I build <span className="font-medium text-white">Edge AI &amp; INT8 TinyML</span> systems on real embedded hardware (NXP FRDM-MCXN236, ESP32, Arduino UNO Q), self-healing mesh &amp; RF networks, and scalable cloud-native backends.
           </p>
 
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-4" style={{ letterSpacing: '-0.01em' }}>
-            When not coding, I explore distributed architecture, solve competitive programming problems, and stay active on <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="font-medium text-white underline hover:opacity-80">GitHub</a>.
+            From sub-millisecond on-device inference and cryptographic telemetry ledgers to Spring Boot microservices and RAG pipelines, I ship resilient systems end-to-end — backed by <span className="font-medium text-white">270+ LeetCode</span> problems solved (1587 rating) and active builds on <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="font-medium text-white underline hover:opacity-80">GitHub</a>.
           </p>
 
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-5" style={{ letterSpacing: '-0.01em' }}>
-            <span className="font-medium text-white">Actively seeking Software Engineering Internship opportunities.</span>{' '}
+            <span className="font-medium text-white">Open to Software Engineering, Embedded AI &amp; Backend Internships.</span>{' '}
             <a href="#contact" className="font-medium text-white underline hover:opacity-80 cursor-pointer">
               Contact Me.
             </a>

@@ -18,10 +18,10 @@ export const About: React.FC = () => {
       description: 'Containerized orchestration with Docker & Kubernetes, CI/CD automated deployments, API Gateways, and cloud infra.',
     },
     {
-      title: 'Artificial Intelligence & RAG',
+      title: 'Edge AI, TinyML & RAG',
       icon: Cpu,
       color: 'text-emerald-400 border-emerald-500/20 bg-emerald-500/5',
-      description: 'Integrating LLMs, Agentic workflows using LangChain, Vector DBs (ChromaDB), and contextual memory architectures.',
+      description: 'Deploying INT8-quantized TinyML models on NXP Cortex-M33 & ESP32 hardware alongside local LLMs (Ollama/Qwen), LangChain & ChromaDB RAG.',
     },
   ];
 
@@ -94,8 +94,8 @@ export const About: React.FC = () => {
               <GraduationCap className="w-6 h-6 text-ice-400" />
             </div>
             <div>
-              <h4 className="text-base font-bold text-white">Computer & Communication Engineering Student</h4>
-              <p className="text-xs text-slate-400">Specializing in Scalable Distributed Systems, Cloud Infrastructure & AI</p>
+              <h4 className="text-base font-bold text-white">Computer &amp; Communication Engineering Student</h4>
+              <p className="text-xs text-slate-400">KSIT Bengaluru (8.52 CGPA) • 9x Hackathon Winner • Edge AI, Embedded Systems &amp; Cloud Backends</p>
             </div>
           </div>
 

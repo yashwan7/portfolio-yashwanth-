@@ -63,9 +63,9 @@ export interface PhotoGalleryItem {
 
 export const PERSONAL_INFO = {
   name: "Yashwanth S N",
-  roles: ["Backend Engineer", "Cloud Native Developer", "AI Enthusiast"],
-  tagline: "I build scalable backend systems, cloud-native applications and AI-powered products.",
-  bio: "Computer & Communication Engineering student with a core focus on high-throughput backend architecture, resilient cloud infrastructure, and intelligent AI system integration.",
+  roles: ["Edge AI & TinyML Engineer", "Backend Systems Developer", "Cloud Native Builder"],
+  tagline: "9x Hackathon Winner engineering Edge AI, TinyML embedded networks, and scalable backend systems.",
+  bio: "B.E. Computer & Communication Engineering student at KSIT Bengaluru (8.52 CGPA) and 9x National Hackathon Winner leading Team IZANAGI. I build offline-first Edge AI & INT8 TinyML systems on embedded hardware (NXP FRDM-MCXN236, ESP32), self-healing RF/mesh networks, and resilient cloud-native backends.",
   email: "yashwanth.gowda.sn7@gmail.com",
   phone: "+91 8310033121",
   location: "Bangalore, India",
