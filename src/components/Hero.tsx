@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FileText } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { ItachiPoke } from './ItachiPoke';
 
 interface HeroProps {
   onOpenResumeModal: () => void;
@@ -32,11 +33,20 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
             <div className="absolute top-0 left-0 w-[40px] sm:w-[60px] h-full bg-gradient-to-r from-[#121212] to-transparent" />
             <div className="absolute top-0 right-0 w-[40px] sm:w-[60px] h-full bg-gradient-to-l from-[#121212] to-transparent" />
 
+            {/* Neo-Tokyo HUD Telemetry Pill */}
+            <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono text-slate-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+              <span>SYSTEM ONLINE // 東京・ベンガルール</span>
+            </div>
+
             {/* Banner Quote */}
-            <div className="absolute inset-0 flex items-center justify-center p-4">
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
               <p className="text-black text-base sm:text-xl italic font-serif text-center font-bold drop-shadow-sm">
                 "Driven. Engineering solutions that scale."
               </p>
+              <span className="mt-1 px-2 py-0.5 rounded bg-black/65 text-white/90 text-[10px] font-jp tracking-[0.2em]">
+                限界を超えて — BEYOND LIMITS
+              </span>
             </div>
           </div>
         </motion.div>
@@ -63,11 +73,20 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
           {/* Name & Subtitle & Social Icons Row */}
           <div className="text-left sm:flex sm:justify-between sm:items-center w-full sm:px-8 px-4 flex-col sm:flex-row gap-3">
             <div>
-              <h1 className="font-serif text-3xl sm:text-4xl tracking-[0.01em] font-medium text-white mb-0">
-                {PERSONAL_INFO.name}
-              </h1>
-              <p className="opacity-40 text-xs sm:text-sm font-mono mt-0.5">
-                dev • cloud • ai • backend
+              <div className="flex items-center gap-2.5">
+                <h1 className="font-serif text-3xl sm:text-4xl tracking-[0.01em] font-medium text-white mb-0">
+                  {PERSONAL_INFO.name}
+                </h1>
+                <span
+                  className="hanko-seal px-1.5 py-0.5 rounded-[4px] text-[10px] font-bold"
+                  title="Team IZANAGI Seal"
+                >
+                  イザナギ
+                </span>
+              </div>
+              <p className="opacity-45 text-xs sm:text-sm font-mono mt-0.5">
+                dev • cloud • edge-ai • backend
+                <span className="hidden sm:inline font-jp ml-2 text-red-400/80">・開発者</span>
               </p>
             </div>
 
@@ -126,15 +145,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
             </a>
           </p>
 
-          {/* Resume Pill Button */}
-          <div className="flex items-center mt-2">
+          {/* Resume Pill Button & Itachi Poke */}
+          <div className="flex flex-wrap items-center gap-3 mt-2">
             <button
               onClick={onOpenResumeModal}
-              className="inline-flex items-center gap-2 px-3 py-1.5 text-xs sm:text-sm font-medium text-neutral-400 bg-neutral-800/60 hover:bg-neutral-800 hover:text-white rounded-md border border-white/10 transition-all"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-neutral-300 bg-neutral-800/70 hover:bg-neutral-800 hover:text-white rounded-xl border border-white/10 transition-all"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
             </button>
+
+            <ItachiPoke />
           </div>
         </motion.div>
 

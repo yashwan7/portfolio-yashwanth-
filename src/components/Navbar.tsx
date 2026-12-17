@@ -5,9 +5,15 @@ import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface NavbarProps {
   onOpenResumeModal: () => void;
+  sakuraEnabled: boolean;
+  onToggleSakura: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenResumeModal,
+  sakuraEnabled,
+  onToggleSakura,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -33,15 +39,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
       }`}>
         <div className="flex items-center justify-between">
           
-          {/* Brand Logo - Serif */}
+          {/* Brand Logo - Serif + Japanese Hanko Seal */}
           <a
             href="#home"
-            className="text-xl sm:text-2xl font-serif font-medium text-white hover:opacity-80 transition-opacity"
+            className="flex items-center gap-2 text-xl sm:text-2xl font-serif font-medium text-white hover:opacity-85 transition-opacity"
           >
-            Yashwanth
+            <span>Yashwanth</span>
+            <span
+              className="hanko-seal px-1.5 py-0.5 rounded-[4px] text-[10px] font-bold leading-none"
+              title="IZANAGI Seal"
+            >
+              印
+            </span>
           </a>
 
-          {/* Desktop Navigation - Lakshya style */}
+          {/* Desktop Navigation - Neo-Tokyo Editorial */}
           <nav className="hidden sm:flex items-center gap-5 sm:gap-6">
             {navLinks.map((link) => (
               <a
@@ -53,6 +65,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
               </a>
             ))}
             <button
+              onClick={onToggleSakura}
+              title={sakuraEnabled ? 'Disable Sakura Petals' : 'Enable Sakura Petals'}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-jp rounded-md border transition-all ${
+                sakuraEnabled
+                  ? 'bg-red-500/15 text-red-300 border-red-500/40'
+                  : 'bg-neutral-800/50 text-neutral-400 border-white/10 hover:text-white'
+              }`}
+            >
+              <span>桜</span>
+              <span className="font-mono text-[10px] uppercase">{sakuraEnabled ? 'ON' : 'OFF'}</span>
+            </button>
+            <button
               onClick={onOpenResumeModal}
               className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-mono text-neutral-300 bg-neutral-800/60 hover:bg-neutral-800 rounded-md border border-white/10 transition-colors"
             >
@@ -63,6 +87,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
 
           {/* Mobile Button */}
           <div className="sm:hidden flex items-center gap-2">
+            <button
+              onClick={onToggleSakura}
+              title={sakuraEnabled ? 'Disable Sakura Petals' : 'Enable Sakura Petals'}
+              className={`px-2 py-1 text-xs font-jp rounded-md border transition-all ${
+                sakuraEnabled
+                  ? 'bg-red-500/15 text-red-300 border-red-500/40'
+                  : 'bg-neutral-800/60 text-neutral-400 border-white/10'
+              }`}
+            >
+              桜
+            </button>
             <button
               onClick={onOpenResumeModal}
               className="px-2.5 py-1 text-xs font-mono text-neutral-300 bg-neutral-800/80 rounded-md border border-white/10"

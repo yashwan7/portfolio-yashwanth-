@@ -17,7 +17,9 @@ export const Footer: React.FC = () => {
             <Terminal className="w-4 h-4" />
           </div>
           <div className="text-xs text-slate-400 font-mono">
-            <p className="text-[10px] text-slate-500">© {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights reserved.</p>
+            <p className="text-[10px] text-slate-500">
+              © {new Date().getFullYear()} {PERSONAL_INFO.name} • <span className="font-jp text-red-400/75">限界を超えて</span>
+            </p>
           </div>
         </div>
 
@@ -36,7 +38,7 @@ export const Footer: React.FC = () => {
           className="p-3 rounded-2xl bg-obsidian-900 border border-white/10 hover:border-ice-400 text-slate-300 hover:text-ice-400 transition-all flex items-center gap-2 text-xs font-mono group"
           title="Back to Top"
         >
-          <span>Back to Top</span>
+          <span>Back to Top <span className="font-jp text-red-400/80 ml-1">上へ</span></span>
           <ArrowUp className="w-4 h-4 group-hover:-translate-y-1 transition-transform" />
         </button>
 

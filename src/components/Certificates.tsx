@@ -28,11 +28,16 @@ export const Certificates: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className="mb-4 flex items-center justify-between"
+          className="mb-4 flex items-center justify-between flex-wrap gap-3"
         >
-          <h2 className="text-lg sm:text-xl opacity-40 font-serif font-medium text-white">
-            Certifications & Podiums
-          </h2>
+          <div className="flex items-baseline gap-2.5">
+            <span className="text-[11px] font-mono text-red-400/80 tracking-widest">
+              03 // <span className="font-jp">資格</span>
+            </span>
+            <h2 className="text-lg sm:text-xl opacity-60 font-serif font-medium text-white">
+              Certifications & Podiums
+            </h2>
+          </div>
 
           <div className="flex items-center gap-1.5 flex-wrap">
             {categories.map((cat) => (
