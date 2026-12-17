@@ -223,6 +223,37 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
+    id: "relink-self-healing-network",
+    title: "RELINK — Intelligent Self-Healing Device Network",
+    shortDescription: "Edge AI self-healing device network with ~0.75 ms INT8 TinyML inference on NXP FRDM-MCXN236 and ESP32 telemetry; 1st Place Winner at Hacker Town 2026.",
+    fullDescription: "Engineered with Team IZANAGI at Hacker Town 2026 (Comminent Presents HackerTown), a 24-hour hackathon organized by BMSCE IEEE Student Branch in association with Comminent during IEEE Week 2026 at BMS College of Engineering, Bengaluru on December 12–13, 2026, winning 1st Place in Track 1 (Embedded Systems & Communication) and a ₹15,000 cash prize. Powered by Edge AI and embedded intelligence, RELINK anticipates network degradation and autonomously restores device-to-device connectivity in unreliable communication environments without human intervention.",
+    category: "AI / ML",
+    techStack: [
+      "TinyML",
+      "INT8 Quantization",
+      "NXP FRDM-MCXN236",
+      "ESP32",
+      "Edge AI",
+      "Python",
+      "Wireless Telemetry"
+    ],
+    githubUrl: "https://github.com/yashwan7",
+    liveDemoUrl: "https://lnkd.in/p/g5wEEY7w",
+    image: "/images/hackertown-2026-1st-prize.jpg",
+    screenshots: [
+      "/images/hackertown-2026-1st-prize.jpg",
+      "/images/cert-hackertown-2026.jpg"
+    ],
+    status: "Hackathon Winner",
+    highlights: [
+      "1st Place Winner in Track 1 (Embedded Systems & Communication) at Hacker Town 2026, BMSCE Bengaluru (₹15,000 Cash Prize)",
+      "On-device INT8 TinyML inference running directly on NXP FRDM-MCXN236 with ~0.75 ms sub-millisecond latency",
+      "Real-time ESP32 wireless telemetry monitoring RSSI, packet loss, retry rate, latency, and jitter",
+      "Automatic disconnection detection and autonomous connectivity restoration without human intervention",
+      "100% prediction agreement across 39 validation samples between Python and embedded hardware"
+    ]
+  },
+  {
     id: "anukool-accessibility-platform",
     title: "ANUKOOL — Adaptive Digital Accessibility Platform",
     shortDescription: "AI-powered multi-modal accessibility platform empowering every citizen with Indic voice AI, adaptive motor interfaces & cognitive simplification.",
@@ -363,6 +394,15 @@ export const PROJECTS: Project[] = [
 
 export const CERTIFICATES: Certificate[] = [
   {
+    id: "cert-hackertown-2026",
+    title: "1st Place Winner (Track 1: Embedded & Comm.) — Hacker Town 2026",
+    issuer: "BMSCE IEEE Student Branch & Comminent — BMSCE, Bengaluru",
+    date: "December 12–13, 2026",
+    category: "Hackathons",
+    thumbnail: "/images/cert-hackertown-2026.jpg",
+    credentialUrl: "https://lnkd.in/p/g5wEEY7w",
+  },
+  {
     id: "cert-techsphere-2026",
     title: "Runner-Up Winner — TechSphere 2026 (Inter-College Competition)",
     issuer: "Veritas Society & CSI, JAIN Faculty of Engineering and Technology",
@@ -494,6 +534,17 @@ export const CERTIFICATES: Certificate[] = [
 
 export const ACHIEVEMENTS: Achievement[] = [
   {
+    id: "ach-hackertown-2026",
+    title: "1st Place Winner — Hacker Town 2026 (BMSCE)",
+    subtitle: "Track 1: Embedded Systems & Communication (Team IZANAGI) — ₹15,000 Cash Prize",
+    organization: "BMSCE IEEE Student Branch × Comminent — BMS College of Engineering, Bengaluru",
+    date: "December 12–13, 2026",
+    type: "Hackathon",
+    description: "Secured 1st Place and a ₹15,000 cash prize in Track 1 (Embedded Systems & Communication) at Comminent Presents HackerTown 2026, a 24-hour hackathon during IEEE Week 2026 at BMS College of Engineering, Bengaluru (9th hackathon victory). With Team IZANAGI (HarshaVardhan & Nitish), built RELINK — an intelligent, self-healing device network running on-device INT8 TinyML inference (~0.75 ms latency) on NXP FRDM-MCXN236 with real-time ESP32 wireless telemetry (RSSI, packet loss, retry rate, latency, jitter) and 100% prediction agreement across 39 validation samples.",
+    image: "/images/hackertown-2026-1st-prize.jpg",
+    link: "https://lnkd.in/p/g5wEEY7w"
+  },
+  {
     id: "ach-techsphere-2026",
     title: "Runner-Up Winner — TechSphere 2026",
     subtitle: "Inter-College Technical Competition (4-Round Challenge)",
@@ -590,6 +641,22 @@ export const ACHIEVEMENTS: Achievement[] = [
 ];
 
 export const GALLERY_ITEMS: PhotoGalleryItem[] = [
+  {
+    id: "gal-hackertown-2026",
+    title: "1st Place — Hacker Town 2026 at BMSCE Bengaluru",
+    category: "Winning Moments",
+    image: "/images/hackertown-2026-1st-prize.jpg",
+    date: "Dec 13, 2026",
+    description: "Holding the Certificate of Achievement outside BMS College of Engineering, Bengaluru after securing 1st Place and ₹15,000 cash prize in Track 1 at Hacker Town 2026 with RELINK (9th hackathon victory)."
+  },
+  {
+    id: "gal-cert-hackertown-2026",
+    title: "Hacker Town 2026 1st Place Winner Certificate",
+    category: "Awards",
+    image: "/images/cert-hackertown-2026.jpg",
+    date: "Dec 12–13, 2026",
+    description: "Official Certificate of Achievement for securing First Position and ₹15,000 cash prize in Comminent Presents HackerTown (24-hour hackathon, IEEE Week 2026) at BMS College of Engineering, Bengaluru."
+  },
   {
     id: "gal-techsphere-2026",
     title: "Runner-Up — TechSphere 2026 at JAIN University",
