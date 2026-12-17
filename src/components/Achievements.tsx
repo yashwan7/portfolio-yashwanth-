@@ -26,7 +26,7 @@ export const Achievements: React.FC = () => {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <span className="text-xs font-mono font-bold tracking-widest text-red-400 uppercase bg-red-500/10 px-3 py-1 rounded-full border border-red-500/25">
-            <span className="font-jp mr-1.5">栄誉・実績</span> // Honors & Milestones
+            Honors & Milestones
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4">
             Awards & <span className="text-gradient-hybrid">Hackathon Podia</span>

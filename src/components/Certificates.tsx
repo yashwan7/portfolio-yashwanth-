@@ -32,7 +32,7 @@ export const Certificates: React.FC = () => {
         >
           <div className="flex items-baseline gap-2.5">
             <span className="text-[11px] font-mono text-red-400/80 tracking-widest">
-              03 // <span className="font-jp">資格</span>
+              03 //
             </span>
             <h2 className="text-lg sm:text-xl opacity-60 font-serif font-medium text-white">
               Certifications & Podiums

@@ -36,7 +36,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
             {/* Neo-Tokyo HUD Telemetry Pill */}
             <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono text-slate-300">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-              <span>SYSTEM ONLINE // 東京・ベンガルール</span>
+              <span>SYSTEM ONLINE // BLR • IND</span>
             </div>
 
             {/* Banner Quote */}
@@ -44,8 +44,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
               <p className="text-black text-base sm:text-xl italic font-serif text-center font-bold drop-shadow-sm">
                 "Driven. Engineering solutions that scale."
               </p>
-              <span className="mt-1 px-2 py-0.5 rounded bg-black/65 text-white/90 text-[10px] font-jp tracking-[0.2em]">
-                限界を超えて — BEYOND LIMITS
+              <span className="mt-1 px-2 py-0.5 rounded bg-black/65 text-white/90 text-[10px] font-mono tracking-[0.2em] uppercase">
+                Beyond Limits
               </span>
             </div>
           </div>
@@ -78,15 +78,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
                   {PERSONAL_INFO.name}
                 </h1>
                 <span
-                  className="hanko-seal px-1.5 py-0.5 rounded-[4px] text-[10px] font-bold"
+                  className="hanko-seal px-2 py-0.5 rounded-[4px] text-[10px] font-mono font-bold tracking-widest"
                   title="Team IZANAGI Seal"
                 >
-                  イザナギ
+                  IZANAGI
                 </span>
               </div>
               <p className="opacity-45 text-xs sm:text-sm font-mono mt-0.5">
                 dev • cloud • edge-ai • backend
-                <span className="hidden sm:inline font-jp ml-2 text-red-400/80">・開発者</span>
               </p>
             </div>
 

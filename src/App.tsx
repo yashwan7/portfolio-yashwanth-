@@ -18,11 +18,11 @@ export const App: React.FC = () => {
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const [sakuraEnabled, setSakuraEnabled] = useState(true);
 
-  const ShojiDivider = ({ kanji }: { kanji: string }) => (
+  const ShojiDivider = () => (
     <div className="my-5 flex items-center gap-3 px-4 sm:px-8 select-none" aria-hidden="true">
       <div className="flex-1 border-b border-dashed border-white/[0.08]" />
-      <span className="font-jp text-[10px] tracking-[0.25em] text-red-400/50">
-        ◈ {kanji} ◈
+      <span className="text-[10px] tracking-[0.25em] text-red-400/50">
+        ◈ ✦ ◈
       </span>
       <div className="flex-1 border-b border-dashed border-white/[0.08]" />
     </div>
@@ -47,7 +47,7 @@ export const App: React.FC = () => {
       {/* Main Outer Container Frame */}
       <div id="main-portfolio" className="relative mx-auto max-w-4xl min-h-screen">
         
-        {/* Left Side Hatched Border Column + Vertical Japanese Rail */}
+        {/* Left Side Hatched Border Column */}
         <div className="absolute left-0 top-0 w-[60px] h-full overflow-hidden sm:block hidden pointer-events-none z-10">
           <div
             className="absolute opacity-[0.05] inset-0 w-[60px] h-full border-r border-white"
@@ -55,14 +55,9 @@ export const App: React.FC = () => {
               backgroundImage: 'repeating-linear-gradient(-45deg, transparent, transparent 2px, currentColor 2px, currentColor 3px, transparent 3px, transparent 6px)'
             }}
           />
-          <div className="sticky top-28 flex flex-col items-center py-6">
-            <span className="writing-vertical font-jp text-[11px] tracking-[0.35em] text-white/20">
-              イザナギ・限界を超えて
-            </span>
-          </div>
         </div>
 
-        {/* Right Side Hatched Border Column + Vertical Japanese Rail */}
+        {/* Right Side Hatched Border Column */}
         <div className="absolute right-0 top-0 w-[60px] h-full overflow-hidden sm:block hidden pointer-events-none z-10">
           <div
             className="absolute opacity-[0.05] inset-0 w-[60px] h-full border-l border-white"
@@ -70,11 +65,6 @@ export const App: React.FC = () => {
               backgroundImage: 'repeating-linear-gradient(-45deg, transparent, transparent 2px, currentColor 2px, currentColor 3px, transparent 3px, transparent 6px)'
             }}
           />
-          <div className="sticky top-28 flex flex-col items-center py-6">
-            <span className="writing-vertical font-jp text-[11px] tracking-[0.35em] text-red-400/25">
-              東京×ベンガルール・稼働中
-            </span>
-          </div>
         </div>
 
         {/* Inner Content Area */}
@@ -82,39 +72,39 @@ export const App: React.FC = () => {
           <main id="main-content">
             <Hero onOpenResumeModal={() => setIsResumeModalOpen(true)} />
 
-            <ShojiDivider kanji="序" />
+            <ShojiDivider />
 
             <About />
 
-            <ShojiDivider kanji="実績" />
+            <ShojiDivider />
 
             <Projects />
 
-            <ShojiDivider kanji="統計" />
+            <ShojiDivider />
 
             <GitHubStats />
 
-            <ShojiDivider kanji="算法" />
+            <ShojiDivider />
 
             <LeetCodeStats />
 
-            <ShojiDivider kanji="技術" />
+            <ShojiDivider />
 
             <TechStack />
 
-            <ShojiDivider kanji="資格" />
+            <ShojiDivider />
 
             <Certificates />
 
-            <ShojiDivider kanji="栄誉" />
+            <ShojiDivider />
 
             <Achievements />
 
-            <ShojiDivider kanji="履歴" />
+            <ShojiDivider />
 
             <ResumeSection onOpenModal={() => setIsResumeModalOpen(true)} />
 
-            <ShojiDivider kanji="連絡" />
+            <ShojiDivider />
 
             <Contact />
           </main>

@@ -39,18 +39,12 @@ export const Navbar: React.FC<NavbarProps> = ({
       }`}>
         <div className="flex items-center justify-between">
           
-          {/* Brand Logo - Serif + Japanese Hanko Seal */}
+          {/* Brand Logo - Serif */}
           <a
             href="#home"
-            className="flex items-center gap-2 text-xl sm:text-2xl font-serif font-medium text-white hover:opacity-85 transition-opacity"
+            className="text-xl sm:text-2xl font-serif font-medium text-white hover:opacity-85 transition-opacity"
           >
-            <span>Yashwanth</span>
-            <span
-              className="hanko-seal px-1.5 py-0.5 rounded-[4px] text-[10px] font-bold leading-none"
-              title="IZANAGI Seal"
-            >
-              印
-            </span>
+            Yashwanth
           </a>
 
           {/* Desktop Navigation - Neo-Tokyo Editorial */}
@@ -67,14 +61,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={onToggleSakura}
               title={sakuraEnabled ? 'Disable Sakura Petals' : 'Enable Sakura Petals'}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-jp rounded-md border transition-all ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono uppercase rounded-md border transition-all ${
                 sakuraEnabled
                   ? 'bg-red-500/15 text-red-300 border-red-500/40'
                   : 'bg-neutral-800/50 text-neutral-400 border-white/10 hover:text-white'
               }`}
             >
-              <span>桜</span>
-              <span className="font-mono text-[10px] uppercase">{sakuraEnabled ? 'ON' : 'OFF'}</span>
+              <span>Sakura {sakuraEnabled ? 'ON' : 'OFF'}</span>
             </button>
             <button
               onClick={onOpenResumeModal}
@@ -90,13 +83,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={onToggleSakura}
               title={sakuraEnabled ? 'Disable Sakura Petals' : 'Enable Sakura Petals'}
-              className={`px-2 py-1 text-xs font-jp rounded-md border transition-all ${
+              className={`px-2 py-1 text-[10px] font-mono uppercase rounded-md border transition-all ${
                 sakuraEnabled
                   ? 'bg-red-500/15 text-red-300 border-red-500/40'
                   : 'bg-neutral-800/60 text-neutral-400 border-white/10'
               }`}
             >
-              桜
+              FX
             </button>
             <button
               onClick={onOpenResumeModal}

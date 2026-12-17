@@ -96,7 +96,7 @@ export const TechStack: React.FC = () => {
     <section id="tech-stack" className="py-8 relative">
       <div className="w-full sm:px-8 px-4">
         
-        {/* Section Header - Japanese Editorial */}
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -106,7 +106,7 @@ export const TechStack: React.FC = () => {
         >
           <div className="flex items-baseline gap-2.5 mb-1">
             <span className="text-[11px] font-mono text-red-400/80 tracking-widest">
-              02 // <span className="font-jp">技術</span>
+              02 //
             </span>
             <h2 className="text-lg sm:text-xl opacity-60 font-serif font-medium text-white">
               Stack I use

@@ -19,11 +19,11 @@ export const Projects: React.FC = () => {
     <section id="projects" className="py-8 relative">
       <div className="w-full sm:px-8 px-4">
         
-        {/* Section Header - Japanese Editorial */}
+        {/* Section Header */}
         <div className="mb-6 flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[11px] font-mono text-red-400/80 tracking-widest">
-              01 // <span className="font-jp">実績</span>
+              01 //
             </span>
             <h2 className="text-lg sm:text-xl opacity-60 font-serif font-medium text-white">
               Proof of Work
@@ -69,16 +69,12 @@ export const Projects: React.FC = () => {
                     alt={project.title}
                     className="rounded-lg w-full h-full object-contain transition-transform duration-500 group-hover/item:scale-105"
                   />
-                  <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-                    {project.status === 'Hackathon Winner' && (
-                      <span
-                        className="hanko-seal px-1.5 py-0.5 rounded-[4px] text-[10px] font-bold"
-                        title="Hackathon Winner"
-                      >
-                        優勝
-                      </span>
-                    )}
-                    <span className="px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-slate-300">
+                  <div className="absolute top-2.5 right-2.5">
+                    <span className={`px-2 py-0.5 rounded-md backdrop-blur-md border text-[10px] font-mono ${
+                      project.status === 'Hackathon Winner'
+                        ? 'bg-red-950/80 border-red-500/40 text-red-200'
+                        : 'bg-black/80 border-white/15 text-slate-300'
+                    }`}>
                       {project.status}
                     </span>
                   </div>
