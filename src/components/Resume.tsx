@@ -95,7 +95,7 @@ export const ResumeSection: React.FC<{ onOpenModal: () => void }> = ({ onOpenMod
     'Cloud & Infrastructure: Docker, Kubernetes, Redis, Linux',
     'AI & Automation: Python, LangChain, Vector RAG',
     '9x Hackathon Winner: Hacker Town (BMSCE), Bits2Wave (1/1550), HACKFEST & MLH Hacktoberfest',
-    '270+ Algorithmic Problems Solved on LeetCode (Rating: 1587)',
+    '300+ Algorithmic Problems Solved on LeetCode (Rating: 1587)',
   ];
 
   return (

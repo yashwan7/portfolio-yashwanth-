@@ -79,7 +79,7 @@ export const PERSONAL_INFO = {
 };
 
 export const STATS = [
-  { id: 1, label: "LeetCode Solved", value: 270, suffix: "+", highlight: "Problem Solving" },
+  { id: 1, label: "LeetCode Solved", value: 300, suffix: "+", highlight: "Problem Solving" },
   { id: 2, label: "HACKFEST 2026", value: 1, suffix: "st Prize", highlight: "102 Teams" },
   { id: 3, label: "MLH Hackday", value: 1, suffix: "st Prize", highlight: "850+ Participants" },
   { id: 4, label: "EcoSpark 2026", value: 3, suffix: "rd Place", highlight: "Hackathon Podia" },
@@ -525,7 +525,7 @@ export const CERTIFICATES: Certificate[] = [
   },
   {
     id: "cert-leetcode-100",
-    title: "270+ LeetCode Milestone & Contest Rating (1587)",
+    title: "300+ LeetCode Milestone & Contest Rating (1587)",
     issuer: "LeetCode",
     date: "2026",
     category: "Competitive Coding",

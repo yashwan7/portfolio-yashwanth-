@@ -133,7 +133,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
           </p>
 
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-4" style={{ letterSpacing: '-0.01em' }}>
-            From sub-millisecond on-device inference and cryptographic telemetry ledgers to Spring Boot microservices and RAG pipelines, I ship resilient systems end-to-end — backed by <span className="font-medium text-white">270+ LeetCode</span> problems solved (1587 rating) and active builds on <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="font-medium text-white underline hover:opacity-80">GitHub</a>.
+            From sub-millisecond on-device inference and cryptographic telemetry ledgers to Spring Boot microservices and RAG pipelines, I ship resilient systems end-to-end — backed by <span className="font-medium text-white">300+ LeetCode</span> problems solved (1587 rating) and active builds on <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="font-medium text-white underline hover:opacity-80">GitHub</a>.
           </p>
 
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-5" style={{ letterSpacing: '-0.01em' }}>
