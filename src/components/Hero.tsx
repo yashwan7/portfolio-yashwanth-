@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { FileText } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { ItachiPoke } from './ItachiPoke';
 
 interface HeroProps {
   onOpenResumeModal: () => void;
@@ -144,8 +143,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
             </a>
           </p>
 
-          {/* Resume Pill Button & Itachi Poke */}
-          <div className="flex flex-wrap items-center gap-3 mt-2">
+          {/* Resume Pill Button */}
+          <div className="flex items-center mt-2">
             <button
               onClick={onOpenResumeModal}
               className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-neutral-300 bg-neutral-800/70 hover:bg-neutral-800 hover:text-white rounded-xl border border-white/10 transition-all"
@@ -153,8 +152,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
             </button>
-
-            <ItachiPoke />
           </div>
         </motion.div>
 
