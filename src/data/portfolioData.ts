@@ -210,8 +210,9 @@ export const PROJECTS: Project[] = [
     ],
     githubUrl: "https://github.com/yashwan7",
     liveDemoUrl: "https://lnkd.in/p/gQPs8Vr5",
-    image: "/images/bits2wave-2026-1st-prize.jpg",
+    image: "/images/resilink-grid-cover.svg",
     screenshots: [
+      "/images/resilink-grid-cover.svg",
       "/images/bits2wave-2026-1st-prize.jpg",
       "/images/cert-bits2wave-2026.jpg"
     ],
@@ -239,8 +240,9 @@ export const PROJECTS: Project[] = [
     ],
     githubUrl: "https://github.com/yashwan7",
     liveDemoUrl: "https://lnkd.in/p/g5wEEY7w",
-    image: "/images/hackertown-2026-1st-prize.jpg",
+    image: "/images/relink-cover.svg",
     screenshots: [
+      "/images/relink-cover.svg",
       "/images/hackertown-2026-1st-prize.jpg",
       "/images/cert-hackertown-2026.jpg"
     ],

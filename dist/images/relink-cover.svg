@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg-relink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b090e"/>
+      <stop offset="50%" stop-color="#15101a"/>
+      <stop offset="100%" stop-color="#0c0b10"/>
+    </linearGradient>
+    <radialGradient id="glow-relink" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-relink" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg-relink)"/>
+  <rect width="1280" height="720" fill="url(#grid-relink)"/>
+  <rect width="1280" height="720" fill="url(#glow-relink)"/>
+
+  <!-- Corner brackets -->
+  <path d="M 48 84 L 48 48 L 84 48" fill="none" stroke="rgba(249,115,22,0.45)" stroke-width="2"/>
+  <path d="M 1196 48 L 1232 48 L 1232 84" fill="none" stroke="rgba(249,115,22,0.45)" stroke-width="2"/>
+  <path d="M 48 636 L 48 672 L 84 672" fill="none" stroke="rgba(249,115,22,0.45)" stroke-width="2"/>
+  <path d="M 1196 672 L 1232 672 L 1232 636" fill="none" stroke="rgba(249,115,22,0.45)" stroke-width="2"/>
+
+  <!-- Minimalist Mesh Nodes -->
+  <g transform="translate(640, 215)" stroke="rgba(249,115,22,0.45)" stroke-width="1.8" fill="none">
+    <line x1="-54" y1="12" x2="0" y2="-18"/>
+    <line x1="0" y1="-18" x2="54" y2="12"/>
+    <line x1="-54" y1="12" x2="54" y2="12" stroke-dasharray="4 4"/>
+    <circle cx="-54" cy="12" r="5" fill="#fb923c" stroke="none"/>
+    <circle cx="0" cy="-18" r="6" fill="#f97316" stroke="none"/>
+    <circle cx="54" cy="12" r="5" fill="#fb923c" stroke="none"/>
+  </g>
+
+  <!-- Main Title -->
+  <text x="640" y="360" text-anchor="middle" fill="#ffffff" font-family="'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif" font-size="96" font-weight="800" letter-spacing="14">
+    RELINK
+  </text>
+
+  <!-- Subtitle -->
+  <text x="640" y="418" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="22" letter-spacing="2">
+    INTELLIGENT SELF-HEALING DEVICE NETWORK
+  </text>
+
+  <!-- Divider -->
+  <line x1="540" y1="458" x2="740" y2="458" stroke="rgba(249,115,22,0.4)" stroke-width="1.5"/>
+
+  <!-- Bottom Meta -->
+  <text x="640" y="502" text-anchor="middle" fill="#fb923c" font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="16" letter-spacing="3">
+    EDGE AI • INT8 TINYML • HACKER TOWN 2026
+  </text>
+</svg>
