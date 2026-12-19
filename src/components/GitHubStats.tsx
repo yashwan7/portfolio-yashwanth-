@@ -16,6 +16,7 @@ interface GitHubRepo {
 export const GitHubStats: React.FC = () => {
   const username = 'yashwan7';
   const [viewMode, setViewMode] = useState<'heatmap' | 'activity'>('heatmap');
+  const [showRepos, setShowRepos] = useState(false);
   const [profile, setProfile] = useState({
     publicRepos: 18,
     followers: 24,
@@ -97,157 +98,153 @@ export const GitHubStats: React.FC = () => {
   }, []);
 
   return (
-    <section className="py-8 relative">
-      <div className="w-full sm:px-8 px-4">
-        
-        {/* Header & Mode Switcher */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="mb-4 flex items-center justify-between flex-wrap gap-3"
-        >
-          <h2 className="text-lg sm:text-xl opacity-75 font-serif font-medium text-white flex items-center gap-2">
-            <span>GitHub Contributions</span>
-            <span className="text-sky-400">●</span>
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, delay: 0.2 }}
+      className="relative mt-6 rotate-[0.4deg] hover:rotate-0 transition-transform duration-300"
+    >
+      {/* Translucent Masking Tape Strips */}
+      <div className="absolute -top-3 left-10 z-20 w-16 h-6 bg-[#e6cb91]/80 -rotate-6 shadow-sm pointer-events-none" />
+      <div className="absolute -top-3 right-12 z-20 w-16 h-6 bg-[#e6cb91]/80 rotate-6 shadow-sm pointer-events-none" />
+
+      {/* White Taped Paper Card */}
+      <div className="rounded-xl bg-[#f8fafc] text-slate-900 p-4 sm:p-5 shadow-[0_22px_50px_rgba(0,0,0,0.55)] border border-slate-200">
+        {/* Card Header */}
+        <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <div className="flex items-center gap-2">
+            <span className="text-xs sm:text-sm font-semibold text-slate-800">
+              GitHub Contributions
+            </span>
             <a
               href={PERSONAL_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-sky-300 font-mono text-sm transition-colors inline-flex items-center gap-1 text-slate-300"
+              className="text-xs font-mono text-sky-600 hover:underline inline-flex items-center gap-1"
             >
               @{username}
               <ExternalLink className="w-3 h-3" />
             </a>
-          </h2>
+          </div>
 
-          {/* Graph Toggle */}
-          <div className="flex items-center gap-1.5 bg-[#0a1120] p-1 rounded-lg border border-sky-500/20">
+          <div className="flex items-center gap-1.5">
             <button
               onClick={() => setViewMode('heatmap')}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-mono flex items-center gap-1.5 transition-all ${
+              className={`px-2 py-0.5 rounded text-[10px] font-mono inline-flex items-center gap-1 transition-all ${
                 viewMode === 'heatmap'
-                  ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-sky-600 text-white'
+                  : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
               }`}
             >
               <Grid3X3 className="w-3 h-3" />
-              <span>Contribution Grid</span>
+              <span>Grid</span>
             </button>
             <button
               onClick={() => setViewMode('activity')}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-mono flex items-center gap-1.5 transition-all ${
+              className={`px-2 py-0.5 rounded text-[10px] font-mono inline-flex items-center gap-1 transition-all ${
                 viewMode === 'activity'
-                  ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-sky-600 text-white'
+                  : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
               }`}
             >
               <Activity className="w-3 h-3" />
-              <span>Activity Curve</span>
+              <span>Curve</span>
             </button>
           </div>
-        </motion.div>
-
-        {/* Live Metric Strip */}
-        <div className="grid grid-cols-3 gap-3 mb-4">
-          <div className="p-3 rounded-xl bg-[#090f1d]/90 border border-sky-500/15 flex items-center gap-3">
-            <BookMarked className="w-4 h-4 text-sky-400 flex-shrink-0" />
-            <div>
-              <div className="text-sm sm:text-base font-bold text-white font-mono">{profile.publicRepos}+</div>
-              <div className="text-[10px] font-mono text-slate-400 uppercase">Repositories</div>
-            </div>
-          </div>
-          <div className="p-3 rounded-xl bg-[#090f1d]/90 border border-sky-500/15 flex items-center gap-3">
-            <Star className="w-4 h-4 text-amber-400 flex-shrink-0" />
-            <div>
-              <div className="text-sm sm:text-base font-bold text-white font-mono">{profile.totalStars}</div>
-              <div className="text-[10px] font-mono text-slate-400 uppercase">Stars Earned</div>
-            </div>
-          </div>
-          <div className="p-3 rounded-xl bg-[#090f1d]/90 border border-sky-500/15 flex items-center gap-3">
-            <Users className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-            <div>
-              <div className="text-sm sm:text-base font-bold text-white font-mono">{profile.followers}</div>
-              <div className="text-[10px] font-mono text-slate-400 uppercase">Followers</div>
-            </div>
-          </div>
         </div>
 
-        {/* GitHub Graph Box */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="p-4 rounded-xl bg-[#070c17]/95 border border-sky-500/20 overflow-hidden flex flex-col items-center justify-center shadow-lg mb-4"
-        >
-          <div className="w-full overflow-x-auto py-2 flex justify-center scrollbar-thin">
-            {viewMode === 'heatmap' ? (
-              <img
-                src={`https://ghchart.rshah.org/38bdf8/${username}`}
-                alt={`${username}'s GitHub Contributions`}
-                className="w-full max-w-4xl min-w-[650px] h-auto rounded filter drop-shadow-md"
-                loading="lazy"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = `https://github-readme-activity-graph.vercel.app/graph?username=${username}&bg_color=070c17&color=38bdf8&line=38bdf8&point=ffffff&area=true&hide_border=true`;
-                }}
-              />
-            ) : (
-              <img
-                src={`https://github-readme-activity-graph.vercel.app/graph?username=${username}&bg_color=070c17&color=38bdf8&line=38bdf8&point=ffffff&area=true&hide_border=true`}
-                alt={`${username}'s GitHub Activity Graph`}
-                className="w-full max-w-4xl min-w-[620px] h-auto rounded"
-                loading="lazy"
-              />
-            )}
-          </div>
-        </motion.div>
+        {/* Contribution Graph */}
+        <div className="w-full overflow-x-auto py-1 flex justify-center">
+          {viewMode === 'heatmap' ? (
+            <img
+              src={`https://ghchart.rshah.org/0284c7/${username}`}
+              alt={`${username}'s GitHub Contributions`}
+              className="w-full max-w-4xl min-w-[600px] h-auto"
+              loading="lazy"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = `https://github-readme-activity-graph.vercel.app/graph?username=${username}&theme=github-light&hide_border=true`;
+              }}
+            />
+          ) : (
+            <img
+              src={`https://github-readme-activity-graph.vercel.app/graph?username=${username}&bg_color=f8fafc&color=0284c7&line=0284c7&point=0f172a&area=true&hide_border=true`}
+              alt={`${username}'s GitHub Activity Curve`}
+              className="w-full max-w-4xl min-w-[600px] h-auto rounded"
+              loading="lazy"
+            />
+          )}
+        </div>
 
-        {/* Highlighted Repositories */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {repos.map((repo) => (
-            <a
-              key={repo.id}
-              href={repo.html_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3.5 rounded-xl bg-[#090f1d]/85 border border-white/10 hover:border-sky-400/40 transition-all group flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="text-xs font-mono font-bold text-sky-300 group-hover:text-white transition-colors truncate">
-                    {repo.name}
-                  </span>
-                  <ExternalLink className="w-3 h-3 text-slate-500 group-hover:text-sky-300 flex-shrink-0" />
+        {/* Bottom Stats & Repo Toggle Bar */}
+        <div className="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between flex-wrap gap-2 text-[11px] font-mono text-slate-600">
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="inline-flex items-center gap-1">
+              <BookMarked className="w-3.5 h-3.5 text-sky-600" />
+              <strong className="text-slate-900">{profile.publicRepos}+</strong> repos
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Star className="w-3.5 h-3.5 text-amber-500" />
+              <strong className="text-slate-900">{profile.totalStars}</strong> stars
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Users className="w-3.5 h-3.5 text-emerald-600" />
+              <strong className="text-slate-900">{profile.followers}</strong> followers
+            </span>
+          </div>
+
+          <button
+            onClick={() => setShowRepos((prev) => !prev)}
+            className="text-[11px] font-mono font-semibold text-sky-700 hover:text-sky-900 underline"
+          >
+            {showRepos ? 'Hide Top Repos ↑' : 'View Top Repos ↓'}
+          </button>
+        </div>
+
+        {/* Expandable Top Repositories */}
+        {showRepos && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3 pt-3 border-t border-slate-200">
+            {repos.map((repo) => (
+              <a
+                key={repo.id}
+                href={repo.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-lg bg-white border border-slate-200 hover:border-sky-400 transition-all group flex flex-col justify-between shadow-sm"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-xs font-mono font-bold text-sky-700 group-hover:text-sky-900 truncate">
+                      {repo.name}
+                    </span>
+                    <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-sky-600 flex-shrink-0" />
+                  </div>
+                  <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">
+                    {repo.description || 'Open-source engineering & systems repository.'}
+                  </p>
                 </div>
-                <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
-                  {repo.description || 'Open-source engineering & systems repository.'}
-                </p>
-              </div>
 
-              <div className="flex items-center gap-3 mt-2.5 pt-2 border-t border-white/5 text-[10px] font-mono text-slate-400">
-                {repo.language && (
+                <div className="flex items-center gap-3 mt-2 pt-1.5 border-t border-slate-100 text-[10px] font-mono text-slate-500">
+                  {repo.language && (
+                    <span className="inline-flex items-center gap-1">
+                      <span className="w-2 h-2 rounded-full bg-sky-500" />
+                      {repo.language}
+                    </span>
+                  )}
                   <span className="inline-flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-sky-400" />
-                    {repo.language}
+                    <Star className="w-3 h-3 text-amber-500" />
+                    {repo.stargazers_count}
                   </span>
-                )}
-                <span className="inline-flex items-center gap-1">
-                  <Star className="w-3 h-3 text-amber-400" />
-                  {repo.stargazers_count}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <GitBranch className="w-3 h-3 text-slate-400" />
-                  {repo.forks_count}
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
-
+                  <span className="inline-flex items-center gap-1">
+                    <GitBranch className="w-3 h-3 text-slate-400" />
+                    {repo.forks_count}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
-    </section>
+    </motion.div>
   );
 };
 

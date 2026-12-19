@@ -78,33 +78,63 @@ export const About: React.FC = () => {
           })}
         </div>
 
-        {/* Quick Academic Card */}
+        {/* Education Cards (KSIT CCE 2025-2029 & RNS ECE) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-5"
+          className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-ice-500/10 border border-ice-500/30 flex items-center justify-center flex-shrink-0">
-              <GraduationCap className="w-6 h-6 text-ice-400" />
+          {/* KSIT */}
+          <div className="p-5 rounded-2xl bg-white/[0.03] border border-sky-500/20 hover:border-sky-400/40 transition-all flex items-start gap-4">
+            <div className="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center flex-shrink-0">
+              <GraduationCap className="w-5 h-5 text-sky-400" />
             </div>
-            <div>
-              <h4 className="text-base font-bold text-white">Computer &amp; Communication Engineering Student</h4>
-              <p className="text-xs text-slate-400">KSIT Bengaluru (8.52 CGPA) • 9x Hackathon Winner • Edge AI, Embedded Systems &amp; Cloud Backends</p>
+            <div className="flex-1">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <h4 className="text-sm sm:text-base font-bold text-white">KS Institute of Technology (KSIT)</h4>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/25">
+                  2025 – 2029
+                </span>
+              </div>
+              <p className="text-xs font-mono text-slate-300 mt-1">
+                B.E. Computer &amp; Communication Engineering (CCE)
+              </p>
+              <p className="text-[11px] text-slate-400 mt-1.5">
+                CGPA: 8.52/10 • Bengaluru • 9x Hackathon Winner &amp; Team IZANAGI Lead
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 w-full md:w-auto">
-            <a
-              href="#contact"
-              className="w-full md:w-auto px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 hover:border-ice-400/40 text-xs font-mono text-slate-200 text-center transition-all hover:bg-white/10"
-            >
-              Contact Yashwanth →
-            </a>
+          {/* RNS */}
+          <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all flex items-start justify-between gap-4">
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center flex-shrink-0">
+                <GraduationCap className="w-5 h-5 text-amber-400" />
+              </div>
+              <div>
+                <h4 className="text-sm sm:text-base font-bold text-white">RNS (ECE Background)</h4>
+                <p className="text-xs font-mono text-slate-300 mt-1">
+                  Electronics &amp; Communication Engineering (ECE)
+                </p>
+                <p className="text-[11px] text-slate-400 mt-1.5">
+                  Hardware foundations in embedded systems, circuits &amp; communication
+                </p>
+              </div>
+            </div>
           </div>
         </motion.div>
+
+        {/* Quick Connect Banner */}
+        <div className="mt-5 flex items-center justify-end">
+          <a
+            href="#contact"
+            className="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 hover:border-sky-400/40 text-xs font-mono text-slate-200 transition-all hover:bg-white/10"
+          >
+            Connect &amp; Links →
+          </a>
+        </div>
 
       </div>
     </section>

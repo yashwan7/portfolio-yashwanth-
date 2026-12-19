@@ -8,7 +8,6 @@ import { TechStack } from './components/TechStack';
 import { Projects } from './components/Projects';
 import { Certificates } from './components/Certificates';
 import { Achievements } from './components/Achievements';
-import { GitHubStats } from './components/GitHubStats';
 import { LeetCodeStats } from './components/LeetCodeStats';
 import { ResumeSection, ResumeModal } from './components/Resume';
 import { Contact } from './components/Contact';
@@ -79,10 +78,6 @@ export const App: React.FC = () => {
             <ShojiDivider />
 
             <Projects />
-
-            <ShojiDivider />
-
-            <GitHubStats />
 
             <ShojiDivider />
 
