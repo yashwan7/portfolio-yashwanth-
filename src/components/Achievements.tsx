@@ -2,13 +2,29 @@ import React from 'react';
 import { ACHIEVEMENTS } from '../data/portfolioData';
 import { Trophy, ExternalLink } from 'lucide-react';
 
+// Quadratic Bezier point helper for sagging rope & dangling lights
+const getCurveY = (t: number, y0 = 10, y1 = 44, y2 = 10) =>
+  (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * y1 + t * t * y2;
+
 export const Achievements: React.FC = () => {
   const rows = [ACHIEVEMENTS.slice(0, 5), ACHIEVEMENTS.slice(5, 10)];
 
+  // Vertical sag offsets so each of the 5 cards clips right onto the curved rope
+  const cardSagOffsets = ['lg:mt-0', 'lg:mt-3', 'lg:mt-5', 'lg:mt-3', 'lg:mt-0'];
+  const clipTilts = ['-rotate-6', 'rotate-3', '-rotate-3', 'rotate-6', '-rotate-6'];
+
+  // 18 fairy lights spaced evenly along the curved rope
+  const bulbs = Array.from({ length: 18 }).map((_, i) => {
+    const t = 0.04 + (i / 17) * 0.92;
+    const x = t * 1440;
+    const y = getCurveY(t);
+    return { x, y, delay: `${(i % 6) * 0.28}s` };
+  });
+
   return (
-    <section id="achievements" className="py-10 relative">
+    <section id="achievements" className="py-10 relative overflow-hidden">
       {/* Minimal Header matching Parth's Hackathons 🏆 */}
-      <div className="max-w-5xl mx-auto sm:px-8 px-4 mb-6">
+      <div className="max-w-5xl mx-auto sm:px-8 px-4 mb-4">
         <div className="flex items-center gap-3">
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
             Hackathons
@@ -20,40 +36,87 @@ export const Achievements: React.FC = () => {
         <div className="w-10 h-[2px] bg-white/80 mt-2" />
       </div>
 
-      {/* Full-Width 2 Rows of 5 Clipped Cards with Wooden Clothespins & String Lights */}
+      {/* Full-Width 2 Rows of 5 Clipped Cards on Curved Rope with Fairy Lights */}
       <div className="w-full px-3 sm:px-6 lg:px-8 space-y-12">
         {rows.map((rowItems, rowIdx) => (
-          <div key={`wire-row-${rowIdx}`} className="relative pt-5">
-            {/* Hanging Wire with Left/Right Masking Tape */}
-            <div className="hidden lg:block absolute top-5 left-0 right-0 h-[2px] bg-gradient-to-r from-[#d4b886]/30 via-[#e5c995]/75 to-[#d4b886]/30" />
-            <div className="hidden lg:block absolute top-2.5 left-1 w-10 h-5 bg-[#d9c08c]/45 -rotate-12 pointer-events-none" />
-            <div className="hidden lg:block absolute top-2.5 right-1 w-10 h-5 bg-[#d9c08c]/45 rotate-12 pointer-events-none" />
+          <div key={`wire-row-${rowIdx}`} className="relative pt-6">
+            {/* Curved Sagging Rope + Dangling Fairy Lights SVG (Desktop) */}
+            <svg
+              viewBox="0 0 1440 70"
+              preserveAspectRatio="none"
+              className="hidden lg:block absolute top-0 left-0 w-full h-[64px] pointer-events-none z-10 overflow-visible"
+            >
+              <defs>
+                <filter id={`bulb-glow-${rowIdx}`} x="-100%" y="-100%" width="300%" height="300%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
 
-            {/* Warm Glowing Fairy Lights */}
-            <div className="hidden lg:flex absolute top-[14px] left-10 right-10 justify-between pointer-events-none z-10">
-              {Array.from({ length: 14 }).map((_, bulbIdx) => (
-                <span
-                  key={bulbIdx}
-                  className="w-2.5 h-2.5 rounded-full bg-amber-200 shadow-[0_0_14px_4px_rgba(253,224,71,0.85)] animate-pulse"
-                  style={{ animationDelay: `${(bulbIdx + rowIdx * 4) * 0.22}s` }}
-                />
+              {/* Left & Right Masking Tape */}
+              <rect x="18" y="3" width="38" height="16" fill="rgba(217, 192, 140, 0.55)" transform="rotate(-12 37 11)" />
+              <rect x="1384" y="3" width="38" height="16" fill="rgba(217, 192, 140, 0.55)" transform="rotate(12 1403 11)" />
+
+              {/* Curved Twine Rope */}
+              <path
+                d="M 0 10 Q 720 44 1440 10"
+                fill="none"
+                stroke="#b89862"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              {/* Subtle Fairy Light Wire */}
+              <path
+                d="M 0 12 Q 720 47 1440 12"
+                fill="none"
+                stroke="rgba(255,255,255,0.22)"
+                strokeWidth="1"
+              />
+
+              {/* Dangling Warm Fairy Light Bulbs */}
+              {bulbs.map((bulb, bIdx) => (
+                <g key={bIdx}>
+                  <line
+                    x1={bulb.x}
+                    y1={bulb.y}
+                    x2={bulb.x}
+                    y2={bulb.y + 10}
+                    stroke="rgba(255,255,255,0.35)"
+                    strokeWidth="1"
+                  />
+                  <circle
+                    cx={bulb.x}
+                    cy={bulb.y + 13}
+                    r="3.2"
+                    fill="#fde68a"
+                    filter={`url(#bulb-glow-${rowIdx})`}
+                    className="animate-pulse"
+                    style={{ animationDelay: bulb.delay }}
+                  />
+                </g>
               ))}
-            </div>
+            </svg>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 relative z-20">
               {rowItems.map((item, idx) => (
                 <div
                   key={`clip-${item.id}`}
-                  className={`relative flex flex-col items-center ${
+                  className={`relative flex flex-col items-center ${cardSagOffsets[idx] || ''} ${
                     (idx + rowIdx) % 2 === 0 ? 'animate-clip-swing' : 'animate-clip-swing-alt'
                   }`}
                   style={{ animationDelay: `${(idx + rowIdx * 2) * 0.4}s` }}
                 >
-                  {/* Wooden Clothespin Clip */}
-                  <div className="relative z-20 flex flex-col items-center -mb-3">
-                    <div className="w-3.5 h-7 rounded-[2px] bg-gradient-to-b from-[#e0a854] via-[#c7862d] to-[#9a6219] border border-amber-200/40 shadow-lg flex flex-col justify-between py-1 items-center">
-                      <span className="w-full h-[1px] bg-black/25" />
-                      <span className="w-full h-[1px] bg-black/25" />
+                  {/* Tilted 3D Wooden Clothespin */}
+                  <div className={`relative z-30 flex flex-col items-center -mb-3 ${clipTilts[idx] || ''}`}>
+                    <div className="w-3.5 h-8 rounded-[2px] bg-gradient-to-b from-[#e6b15c] via-[#cc8c33] to-[#9b6218] border border-amber-200/45 shadow-[0_4px_10px_rgba(0,0,0,0.5)] flex flex-col justify-between py-1.5 items-center relative">
+                      {/* Center wooden split line */}
+                      <span className="absolute inset-y-1 left-1/2 -translate-x-1/2 w-[1px] bg-black/20" />
+                      {/* Metal spring coil */}
+                      <span className="w-full h-[2px] bg-slate-300/80 z-10" />
+                      <span className="w-full h-[1.5px] bg-black/25 z-10" />
                     </div>
                   </div>
 
