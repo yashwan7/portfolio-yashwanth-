@@ -29,7 +29,7 @@ export const App: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#121212] bg-seigaiha-subtle text-slate-100 relative selection:bg-red-500/25 selection:text-white font-sans">
+    <div className="min-h-screen bg-cutting-mat text-slate-100 relative selection:bg-sky-500/25 selection:text-white font-sans">
       
       {/* Ambient Sakura & Crimson Embers */}
       <SakuraAmbient enabled={sakuraEnabled} />

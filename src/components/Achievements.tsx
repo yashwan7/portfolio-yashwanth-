@@ -14,7 +14,7 @@ export const Achievements: React.FC = () => {
   };
 
   return (
-    <section id="achievements" className="py-24 relative bg-obsidian-950">
+    <section id="achievements" className="py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -23,18 +23,70 @@ export const Achievements: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-12"
         >
-          <span className="text-xs font-mono font-bold tracking-widest text-red-400 uppercase bg-red-500/10 px-3 py-1 rounded-full border border-red-500/25">
+          <span className="text-xs font-mono font-bold tracking-widest text-sky-400 uppercase bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/25">
             Honors & Milestones
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4">
             Awards & <span className="text-gradient-hybrid">Hackathon Podia</span>
           </h2>
           <p className="text-slate-300 text-sm sm:text-base mt-3">
-            Chronological milestone timeline of national competitions, hackathon recognitions, and engineering honors.
+            Pinned hackathon victories and chronological milestone timeline of national competitions and engineering honors.
           </p>
         </motion.div>
+
+        {/* Swinging Clipped Hackathon Board */}
+        <div className="relative mb-20 pt-4">
+          {/* Hanging Wire */}
+          <div className="hidden sm:block absolute top-4 left-4 right-4 h-[2px] bg-gradient-to-r from-transparent via-sky-400/40 to-transparent" />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
+            {ACHIEVEMENTS.slice(0, 4).map((item, idx) => (
+              <div
+                key={`clip-${item.id}`}
+                className={`relative flex flex-col items-center ${
+                  idx % 2 === 0 ? 'animate-clip-swing' : 'animate-clip-swing-alt'
+                }`}
+                style={{ animationDelay: `${idx * 0.45}s` }}
+              >
+                {/* Metallic Binder Clip */}
+                <div className="relative z-20 flex flex-col items-center -mb-2.5">
+                  <div className="w-3.5 h-3.5 rounded-full border-2 border-slate-300 bg-[#060a12] shadow-md" />
+                  <div className="w-7 h-3.5 rounded-t-sm bg-gradient-to-b from-slate-300 to-slate-500 border border-slate-200/60 shadow-lg -mt-1" />
+                </div>
+
+                {/* Clipped Polaroid Card */}
+                <a
+                  href={item.link || '#achievements'}
+                  target={item.link ? '_blank' : undefined}
+                  rel={item.link ? 'noopener noreferrer' : undefined}
+                  className="w-full p-2.5 pb-3.5 rounded-xl bg-[#0d1424]/95 border border-sky-400/20 hover:border-sky-400/60 shadow-2xl transition-all duration-300 hover:scale-[1.03] group block"
+                >
+                  <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-black/80 border border-white/10 mb-2.5">
+                    {item.image && (
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    )}
+                    <span className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded bg-black/80 backdrop-blur-md border border-sky-400/30 text-[9px] font-mono text-sky-300">
+                      {item.date}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xs font-bold text-white line-clamp-1 group-hover:text-sky-300 transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-[10px] font-mono text-slate-400 line-clamp-1 mt-0.5">
+                    {item.subtitle}
+                  </p>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* Timeline Container */}
         <div className="relative max-w-4xl mx-auto">

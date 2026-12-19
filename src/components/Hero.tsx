@@ -27,10 +27,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
               className="w-full h-full object-cover opacity-80"
             />
             {/* Soft Gradient Borders */}
-            <div className="absolute top-0 left-0 right-0 h-[60px] bg-gradient-to-b from-[#121212] to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 h-[60px] bg-gradient-to-t from-[#121212] to-transparent" />
-            <div className="absolute top-0 left-0 w-[40px] sm:w-[60px] h-full bg-gradient-to-r from-[#121212] to-transparent" />
-            <div className="absolute top-0 right-0 w-[40px] sm:w-[60px] h-full bg-gradient-to-l from-[#121212] to-transparent" />
+            <div className="absolute top-0 left-0 right-0 h-[60px] bg-gradient-to-b from-[#060a12] to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 h-[60px] bg-gradient-to-t from-[#060a12] to-transparent" />
+            <div className="absolute top-0 left-0 w-[40px] sm:w-[60px] h-full bg-gradient-to-r from-[#060a12] to-transparent" />
+            <div className="absolute top-0 right-0 w-[40px] sm:w-[60px] h-full bg-gradient-to-l from-[#060a12] to-transparent" />
 
             {/* Neo-Tokyo HUD Telemetry Pill */}
             <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono text-slate-300">

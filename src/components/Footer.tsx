@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="py-12 bg-obsidian-950 border-t border-white/10 relative">
+    <footer className="py-12 bg-[#060a12]/80 backdrop-blur-md border-t border-sky-500/15 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
         
         {/* Left Info */}
