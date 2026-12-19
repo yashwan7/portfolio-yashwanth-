@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { GitBranch, Star, ExternalLink, Activity, Grid3X3 } from 'lucide-react';
+import { GitBranch, Star, ExternalLink } from 'lucide-react';
 
 interface GitHubRepo {
   id: number;
@@ -15,7 +15,6 @@ interface GitHubRepo {
 
 export const GitHubStats: React.FC = () => {
   const username = 'yashwan7';
-  const [viewMode, setViewMode] = useState<'heatmap' | 'activity'>('heatmap');
   const [showRepos, setShowRepos] = useState(false);
   const [totalContributions, setTotalContributions] = useState<number>(953);
   const [profile, setProfile] = useState({
@@ -135,53 +134,19 @@ export const GitHubStats: React.FC = () => {
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              onClick={() => setViewMode('heatmap')}
-              className={`px-2 py-0.5 rounded text-[10px] font-mono inline-flex items-center gap-1 transition-all ${
-                viewMode === 'heatmap'
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
-              }`}
-            >
-              <Grid3X3 className="w-3 h-3" />
-              <span>Grid</span>
-            </button>
-            <button
-              onClick={() => setViewMode('activity')}
-              className={`px-2 py-0.5 rounded text-[10px] font-mono inline-flex items-center gap-1 transition-all ${
-                viewMode === 'activity'
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
-              }`}
-            >
-              <Activity className="w-3 h-3" />
-              <span>Curve</span>
-            </button>
-          </div>
         </div>
 
         {/* Contribution Graph */}
         <div className="w-full overflow-x-auto py-1 flex justify-center">
-          {viewMode === 'heatmap' ? (
-            <img
-              src={`https://ghchart.rshah.org/22c55e/${username}`}
-              alt={`${username}'s GitHub Contributions`}
-              className="w-full min-w-[600px] h-auto"
-              loading="lazy"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = `https://github-readme-activity-graph.vercel.app/graph?username=${username}&theme=github-light&hide_border=true`;
-              }}
-            />
-          ) : (
-            <img
-              src={`https://github-readme-activity-graph.vercel.app/graph?username=${username}&bg_color=f8fafc&color=16a34a&line=16a34a&point=0f172a&area=true&hide_border=true`}
-              alt={`${username}'s GitHub Activity Curve`}
-              className="w-full min-w-[600px] h-auto rounded"
-              loading="lazy"
-            />
-          )}
+          <img
+            src={`https://ghchart.rshah.org/22c55e/${username}`}
+            alt={`${username}'s GitHub Contributions`}
+            className="w-full min-w-[600px] h-auto"
+            loading="lazy"
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = `https://github-readme-activity-graph.vercel.app/graph?username=${username}&theme=github-light&hide_border=true`;
+            }}
+          />
         </div>
 
         {/* Bottom Repo Toggle Bar */}
