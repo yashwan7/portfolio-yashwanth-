@@ -46,9 +46,6 @@ export const About: React.FC = () => {
           <h2 className="text-3xl sm:text-5xl font-serif italic text-white tracking-tight font-normal">
             Engineered for Performance & Scale
           </h2>
-          <p className="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
-            {PERSONAL_INFO.bio}
-          </p>
         </motion.div>
 
         {/* Education & Focus Banner */}
