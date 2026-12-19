@@ -116,7 +116,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
             </div>
 
             {/* Cream / Yellow Sticky Note Bio Card */}
-            <div className="relative mb-6 -rotate-[0.6deg] hover:rotate-0 transition-transform duration-300 rounded-md bg-[#fdf0c4] text-slate-800 p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.55)] border border-amber-200/80">
+            <div className="relative mb-6 rotate-[0.8deg] hover:rotate-0 transition-transform duration-300 rounded-none bg-[#fdf0c4] text-slate-800 p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.55)] border border-amber-200/80">
               <ul className="space-y-1.5 text-xs sm:text-sm leading-relaxed font-sans">
                 <li className="flex items-start gap-2.5">
                   <span className="text-orange-600 font-bold mt-0.5">•</span>
@@ -162,8 +162,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
               </ul>
             </div>
 
-            {/* Taped White Paper GitHub Contribution Card */}
-            <GitHubStats />
+            {/* Taped White Paper GitHub Contribution Card (slightly narrower than yellow note on desktop) */}
+            <div className="w-full sm:w-[86%]">
+              <GitHubStats />
+            </div>
           </div>
         </motion.div>
 
