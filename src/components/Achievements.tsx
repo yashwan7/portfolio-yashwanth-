@@ -171,6 +171,69 @@ export const Achievements: React.FC = () => {
           </div>
         ))}
       </div>
+
+      {/* Compact In-Detail Victory Log (5 per row — zero long scroll) */}
+      <div className="w-full px-3 sm:px-6 lg:px-8 mt-14">
+        <div className="max-w-5xl mx-auto mb-5 flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+              Victory Breakdown <span className="font-serif italic font-normal text-orange-300">in detail</span>
+            </h3>
+            <div className="w-8 h-[2px] bg-white/60 mt-1.5" />
+          </div>
+          <span className="text-[11px] font-mono text-emerald-200/80 bg-white/[0.06] px-2.5 py-1 rounded-full border border-white/10">
+            {ACHIEVEMENTS.length} Podiums &amp; Honors
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
+          {ACHIEVEMENTS.map((item) => (
+            <div
+              key={`detail-${item.id}`}
+              className="p-3.5 rounded-xl bg-[#072119]/90 border border-white/15 hover:border-orange-300/50 transition-all flex flex-col justify-between shadow-lg"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-1.5 mb-1.5">
+                  <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-orange-500/15 text-orange-300 border border-orange-400/25">
+                    {item.type}
+                  </span>
+                  <span className="text-[10px] font-mono text-slate-400 truncate">
+                    {item.date}
+                  </span>
+                </div>
+
+                <h4 className="text-xs font-bold text-white leading-snug">
+                  {item.title}
+                </h4>
+                <p className="text-[11px] font-mono text-emerald-300 mt-0.5 leading-snug">
+                  {item.subtitle}
+                </p>
+                <p className="text-[10px] font-mono text-slate-400 mt-0.5">
+                  {item.organization}
+                </p>
+
+                <p className="text-[11px] text-slate-200/90 leading-relaxed mt-2">
+                  {item.description}
+                </p>
+              </div>
+
+              {item.link && (
+                <div className="mt-3 pt-2 border-t border-white/10 flex justify-end">
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[10px] font-mono text-orange-300 hover:text-orange-200 transition-colors"
+                  >
+                    <span>Verify Post</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 };
