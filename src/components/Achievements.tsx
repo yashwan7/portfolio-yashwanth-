@@ -64,7 +64,7 @@ export const Achievements: React.FC = () => {
   return (
     <section id="achievements" className="py-10 relative overflow-hidden">
       {/* Minimal Header matching Parth's Hackathons 🏆 */}
-      <div className="max-w-7xl mx-auto sm:px-8 px-4 mb-4 flex items-end justify-between">
+      <div className="max-w-6xl mx-auto sm:px-8 px-4 mb-4 flex items-end justify-between">
         <div>
           <div className="flex items-center gap-3">
             <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -251,7 +251,7 @@ export const Achievements: React.FC = () => {
 
       {/* Compact In-Detail Victory Log (5 per row — zero long scroll) */}
       <div className="w-full px-3 sm:px-6 lg:px-8 mt-14">
-        <div className="max-w-7xl mx-auto mb-5 flex items-center justify-between flex-wrap gap-2">
+        <div className="max-w-6xl mx-auto mb-5 flex items-center justify-between flex-wrap gap-2">
           <div>
             <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
               Victory Breakdown <span className="font-serif italic font-normal text-orange-300">in detail</span>
