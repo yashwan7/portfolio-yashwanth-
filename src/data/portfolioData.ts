@@ -542,7 +542,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     organization: "BMSCE IEEE Student Branch × Comminent — BMS College of Engineering, Bengaluru",
     date: "December 12–13, 2026",
     type: "Hackathon",
-    description: "Secured 1st Place and a ₹15,000 cash prize in Track 1 (Embedded Systems & Communication) at Comminent Presents HackerTown 2026, a 24-hour hackathon during IEEE Week 2026 at BMS College of Engineering, Bengaluru (9th hackathon victory). With Team IZANAGI (HarshaVardhan & Nitish), built RELINK — an intelligent, self-healing device network running on-device INT8 TinyML inference (~0.75 ms latency) on NXP FRDM-MCXN236 with real-time ESP32 wireless telemetry (RSSI, packet loss, retry rate, latency, jitter) and 100% prediction agreement across 39 validation samples.",
+    description: "Secured 1st Place and a ₹15,000 cash prize in Track 1 (Embedded Systems & Communication) at Comminent Presents HackerTown 2026, a 24-hour hackathon during IEEE Week 2026 at BMS College of Engineering, Bengaluru (9th hackathon victory). With Team IZANAGI, built RELINK — an intelligent, self-healing device network running on-device INT8 TinyML inference (~0.75 ms latency) on NXP FRDM-MCXN236 with real-time ESP32 wireless telemetry (RSSI, packet loss, retry rate, latency, jitter) and 100% prediction agreement across 39 validation samples.",
     image: "/images/hackertown-2026-1st-prize.jpg",
     link: "https://lnkd.in/p/g5wEEY7w"
   },
