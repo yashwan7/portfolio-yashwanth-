@@ -1,141 +1,139 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Server, Cloud, Cpu, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { GraduationCap, Code2, Cpu, Server, Database } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 export const About: React.FC = () => {
-  const focusAreas = [
+  const stackGroups = [
     {
-      title: 'Backend Engineering',
+      label: 'Languages',
+      icon: Code2,
+      items: ['Java', 'Python', 'C', 'C++', 'SQL', 'JavaScript', 'TypeScript'],
+    },
+    {
+      label: 'Backend & Cloud',
       icon: Server,
-      color: 'text-ice-400 border-ice-500/20 bg-ice-500/5',
-      description: 'Designing resilient microservices, high-throughput REST APIs, Redis rate limiters, and distributed databases.',
+      items: ['Spring Boot', 'Spring Cloud Gateway', 'FastAPI', 'Node.js', 'Docker', 'Kubernetes', 'Redis', 'Kafka'],
     },
     {
-      title: 'Cloud Computing & Native Infra',
-      icon: Cloud,
-      color: 'text-copper-400 border-copper-500/20 bg-copper-500/5',
-      description: 'Containerized orchestration with Docker & Kubernetes, CI/CD automated deployments, API Gateways, and cloud infra.',
-    },
-    {
-      title: 'Edge AI, TinyML & RAG',
+      label: 'Edge AI & Embedded',
       icon: Cpu,
-      color: 'text-emerald-400 border-emerald-500/20 bg-emerald-500/5',
-      description: 'Deploying INT8-quantized TinyML models on NXP Cortex-M33 & ESP32 hardware alongside local LLMs (Ollama/Qwen), LangChain & ChromaDB RAG.',
+      items: ['TinyML', 'TFLite Micro', 'INT8 Quantization', 'NXP FRDM-MCXN236', 'ESP32', 'Arduino UNO Q', 'ESP-NOW'],
+    },
+    {
+      label: 'AI & Databases',
+      icon: Database,
+      items: ['LangChain', 'RAG', 'ChromaDB', 'Ollama / Qwen', 'Gemini API', 'PostgreSQL', 'MySQL', 'MongoDB'],
     },
   ];
 
   return (
-    <section id="about" className="py-20 relative">
-      <div className="w-full sm:px-8 px-4">
-        
-        {/* Section Heading - Lakshya style */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-left max-w-3xl mb-10"
-        >
-          <div className="flex items-center gap-2 mb-2">
-            <span className="w-2 h-2 rounded-full bg-ice-400 animate-pulse" />
-            <span className="text-xs font-mono text-slate-400 uppercase tracking-widest">
-              About Me
-            </span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-serif italic text-white tracking-tight font-normal">
-            Engineered for Performance & Scale
-          </h2>
-        </motion.div>
+    <section id="about" className="py-10 relative">
+      <div className="max-w-5xl mx-auto sm:px-8 px-4">
+        <div className="relative rounded-xl bg-[#f8fafc] text-slate-900 p-6 sm:p-8 shadow-[0_22px_50px_rgba(0,0,0,0.55)] border border-slate-200">
+          {/* Masking Tape Strips */}
+          <div className="absolute -top-3 left-10 w-16 h-6 bg-[#e6cb91]/85 -rotate-6 shadow-sm pointer-events-none" />
+          <div className="absolute -top-3 right-12 w-16 h-6 bg-[#e6cb91]/85 rotate-6 shadow-sm pointer-events-none" />
 
-        {/* Education & Focus Banner */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-          {focusAreas.map((area, idx) => {
-            const Icon = area.icon;
-            return (
-              <motion.div
-                key={area.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-white/20 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 border ${area.color}`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-base font-bold text-white mb-2">{area.title}</h3>
-                  <p className="text-xs text-slate-400 leading-relaxed">{area.description}</p>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-white/[0.06] flex items-center gap-2 text-[11px] font-mono text-slate-400">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Production Ready</span>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Education Cards (KSIT CCE 2025-2029 & RNS ECE) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-4"
-        >
-          {/* KSIT */}
-          <div className="p-5 rounded-2xl bg-white/[0.03] border border-sky-500/20 hover:border-sky-400/40 transition-all flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center flex-shrink-0">
-              <GraduationCap className="w-5 h-5 text-sky-400" />
-            </div>
-            <div className="flex-1">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <h4 className="text-sm sm:text-base font-bold text-white">KS Institute of Technology (KSIT)</h4>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/25">
-                  2025 – 2029
-                </span>
-              </div>
-              <p className="text-xs font-mono text-slate-300 mt-1">
-                B.E. Computer &amp; Communication Engineering (CCE)
-              </p>
-              <p className="text-[11px] text-slate-400 mt-1.5">
-                CGPA: 8.52/10 • Bengaluru • 9x Hackathon Winner &amp; Team IZANAGI Lead
-              </p>
-            </div>
+          {/* Header */}
+          <div className="mb-6">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              Education <span className="text-[#e05a3a] font-serif italic font-normal">&amp; tech stack</span>
+            </h2>
+            <div className="w-12 h-[2px] bg-slate-900/20 mt-2" />
           </div>
 
-          {/* RNS */}
-          <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all flex items-start justify-between gap-4">
-            <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center flex-shrink-0">
-                <GraduationCap className="w-5 h-5 text-amber-400" />
+          {/* Education Row */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7 pb-6 border-b border-slate-200">
+            <div className="p-4 rounded-lg bg-white border border-slate-200 shadow-sm flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center flex-shrink-0">
+                <GraduationCap className="w-5 h-5 text-emerald-700" />
               </div>
-              <div>
-                <h4 className="text-sm sm:text-base font-bold text-white">RNS (ECE Background)</h4>
-                <p className="text-xs font-mono text-slate-300 mt-1">
+              <div className="flex-1">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                    K.S. Institute of Technology (KSIT)
+                  </h3>
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">
+                    2025 – 2029
+                  </span>
+                </div>
+                <p className="text-xs font-medium text-[#d95d39] mt-0.5">
+                  B.E. in Computer &amp; Communication Engineering (CCE)
+                </p>
+                <p className="text-xs text-slate-600 mt-1">
+                  CGPA: <strong>8.52 / 10</strong> • Bengaluru • 9x Hackathon Winner &amp; Team IZANAGI Lead
+                </p>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-lg bg-white border border-slate-200 shadow-sm flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center flex-shrink-0">
+                <GraduationCap className="w-5 h-5 text-amber-700" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                  RNS (Prior Track)
+                </h3>
+                <p className="text-xs font-medium text-[#d95d39] mt-0.5">
                   Electronics &amp; Communication Engineering (ECE)
                 </p>
-                <p className="text-[11px] text-slate-400 mt-1.5">
-                  Hardware foundations in embedded systems, circuits &amp; communication
+                <p className="text-xs text-slate-600 mt-1">
+                  Strong foundations in embedded hardware, circuits &amp; communication systems
                 </p>
               </div>
             </div>
           </div>
-        </motion.div>
 
-        {/* Quick Connect Banner */}
-        <div className="mt-5 flex items-center justify-end">
-          <a
-            href="#contact"
-            className="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 hover:border-sky-400/40 text-xs font-mono text-slate-200 transition-all hover:bg-white/10"
-          >
-            Connect &amp; Links →
-          </a>
+          {/* Tech Stack Clean Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {stackGroups.map((group) => {
+              const Icon = group.icon;
+              return (
+                <div key={group.label} className="p-3.5 rounded-lg bg-white border border-slate-200/80">
+                  <div className="flex items-center gap-2 mb-2.5">
+                    <Icon className="w-4 h-4 text-[#e05a3a]" />
+                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
+                      {group.label}
+                    </h4>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.items.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-mono text-slate-800"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Quick Bottom Strip */}
+          <div className="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between flex-wrap gap-3 text-xs font-mono text-slate-600">
+            <span>
+              <strong className="text-slate-900">300+</strong> LeetCode Solved (Rating: <strong className="text-slate-900">1587</strong>)
+            </span>
+            <div className="flex items-center gap-3">
+              <a
+                href={PERSONAL_INFO.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-700 hover:underline font-semibold"
+              >
+                LeetCode ↗
+              </a>
+              <a
+                href="#contact"
+                className="text-[#e05a3a] hover:underline font-semibold"
+              >
+                Connect &amp; Links →
+              </a>
+            </div>
+          </div>
         </div>
-
       </div>
     </section>
   );

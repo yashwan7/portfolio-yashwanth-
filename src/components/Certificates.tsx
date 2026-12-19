@@ -1,42 +1,29 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CERTIFICATES, Certificate } from '../data/portfolioData';
-import { Search, ExternalLink, Eye, X } from 'lucide-react';
+import { ExternalLink, Eye, X } from 'lucide-react';
 
 export const Certificates: React.FC = () => {
-  const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeCert, setActiveCert] = useState<Certificate | null>(null);
 
-  const categories = ['All', 'Hackathons', 'Cloud', 'AI', 'Competitive Coding'];
+  const categories = ['All', 'Hackathons', 'Competitive Coding'];
 
   const filteredCertificates = CERTIFICATES.filter((cert) => {
-    const matchesCategory = selectedCategory === 'All' || cert.category === selectedCategory;
-    const matchesSearch =
-      cert.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      cert.issuer.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+    return selectedCategory === 'All' || cert.category === selectedCategory;
   });
 
   return (
-    <section id="certificates" className="py-8 relative">
-      <div className="w-full sm:px-8 px-4">
-        
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="mb-4 flex items-center justify-between flex-wrap gap-3"
-        >
-          <div className="flex items-baseline gap-2.5">
-            <span className="text-[11px] font-mono text-red-400/80 tracking-widest">
-              03 //
-            </span>
-            <h2 className="text-lg sm:text-xl opacity-60 font-serif font-medium text-white">
-              Certifications & Podiums
+    <section id="certificates" className="py-10 relative">
+      <div className="w-full px-3 sm:px-6 lg:px-8">
+
+        {/* Header matching "Certificates pinned up" */}
+        <div className="max-w-5xl mx-auto mb-8 flex items-end justify-between flex-wrap gap-4">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Certificates <span className="font-serif italic font-normal text-orange-300">pinned up</span>
             </h2>
+            <div className="w-10 h-[2px] bg-white/80 mt-2" />
           </div>
 
           <div className="flex items-center gap-1.5 flex-wrap">
@@ -44,66 +31,76 @@ export const Certificates: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-2.5 py-1 rounded-md text-xs font-mono transition-all ${
+                className={`px-3 py-1 rounded-full text-xs font-mono transition-all ${
                   selectedCategory === cat
-                    ? 'bg-neutral-800 text-white border border-white/20'
-                    : 'text-neutral-400 hover:text-white hover:bg-neutral-800/40'
+                    ? 'bg-white text-slate-900 font-semibold shadow-md'
+                    : 'text-white/75 bg-white/[0.06] hover:bg-white/[0.14] border border-white/15'
                 }`}
               >
                 {cat}
               </button>
             ))}
           </div>
-        </motion.div>
+        </div>
 
-        {/* Certificates Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {/* Pinned White Certificate Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {filteredCertificates.map((cert, idx) => (
             <motion.div
               key={cert.id}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: idx * 0.04 }}
-              className="p-3 rounded-xl bg-neutral-900/60 border border-white/10 apple-glass-hover netflix-card-hover group flex flex-col justify-between shadow-lg"
+              transition={{ duration: 0.3, delay: idx * 0.03 }}
+              className={`relative pt-2 ${
+                idx % 2 === 0 ? '-rotate-[0.5deg]' : 'rotate-[0.5deg]'
+              } hover:rotate-0 transition-transform duration-300`}
             >
-              <div>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-black/60 border border-white/5 mb-2.5">
-                  <img
-                    src={cert.thumbnail}
-                    alt={cert.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
+              {/* Red/Orange Pushpin */}
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 w-3 h-3 rounded-full bg-gradient-to-br from-orange-400 to-red-600 border border-white/70 shadow-md" />
+
+              <div className="h-full p-3 rounded-xl bg-[#faf9f5] text-slate-900 border border-stone-200 shadow-[0_16px_36px_rgba(0,0,0,0.5)] hover:shadow-[0_22px_45px_rgba(0,0,0,0.65)] transition-all flex flex-col justify-between group">
+                <div>
+                  <div
+                    onClick={() => setActiveCert(cert)}
+                    className="cursor-pointer relative aspect-[16/10] overflow-hidden rounded-lg bg-slate-900 border border-stone-200 mb-2.5"
+                  >
+                    <img
+                      src={cert.thumbnail}
+                      alt={cert.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <span className="text-[10px] font-mono text-[#d95d39] font-semibold block mb-0.5 line-clamp-1">
+                    {cert.date} • {cert.issuer}
+                  </span>
+                  <h3 className="text-xs font-bold text-slate-900 line-clamp-2 leading-snug">
+                    {cert.title}
+                  </h3>
                 </div>
 
-                <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block mb-1">
-                  {cert.issuer} • {cert.date}
-                </span>
-                <h3 className="text-xs font-medium text-white/90 line-clamp-2">
-                  {cert.title}
-                </h3>
+                <div className="pt-2.5 mt-2.5 border-t border-stone-200 flex items-center justify-between gap-2">
+                  <button
+                    onClick={() => setActiveCert(cert)}
+                    className="px-2.5 py-1 rounded-md bg-stone-100 hover:bg-stone-200 text-[10px] font-mono text-slate-700 flex items-center gap-1 font-semibold transition-colors"
+                  >
+                    <Eye className="w-3 h-3" />
+                    <span>Preview</span>
+                  </button>
+
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 rounded-md bg-stone-100 hover:bg-orange-100 text-[10px] font-mono text-slate-700 hover:text-orange-700 flex items-center gap-1 font-semibold transition-colors"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    <span>Verify</span>
+                  </a>
+                </div>
               </div>
-
-              <div className="pt-2.5 mt-3 border-t border-white/5 flex items-center justify-between gap-2">
-                <button
-                  onClick={() => setActiveCert(cert)}
-                  className="px-2.5 py-1 rounded-md bg-neutral-800/60 text-[10px] font-mono text-slate-300 flex items-center gap-1 hover:text-white"
-                >
-                  <Eye className="w-3 h-3 text-slate-400" />
-                  <span>Preview</span>
-                </button>
-
-                <a
-                  href={cert.credentialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-2.5 py-1 rounded-md bg-neutral-800/60 text-[10px] font-mono text-slate-300 flex items-center gap-1 hover:text-white"
-                >
-                  <ExternalLink className="w-3 h-3" />
-                  <span>Verify</span>
-                </a>
-              </div>
-
             </motion.div>
           ))}
         </div>

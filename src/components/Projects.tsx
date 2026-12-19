@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PROJECTS, Project } from '../data/portfolioData';
-import { ExternalLink, Eye, ArrowUpRight } from 'lucide-react';
+import { ExternalLink, Play } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { ProjectModal } from './ProjectModal';
 
@@ -13,33 +13,30 @@ export const Projects: React.FC = () => {
 
   const filteredProjects = filterCategory === 'All'
     ? PROJECTS
-    : PROJECTS.filter(p => p.category === filterCategory);
+    : PROJECTS.filter((p) => p.category === filterCategory);
 
   return (
-    <section id="projects" className="py-8 relative">
-      <div className="w-full sm:px-8 px-4">
+    <section id="projects" className="py-10 relative">
+      <div className="w-full px-3 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="mb-6 flex items-center justify-between flex-wrap gap-3">
-          <div className="flex items-baseline gap-2.5">
-            <span className="text-[11px] font-mono text-red-400/80 tracking-widest">
-              01 //
-            </span>
-            <h2 className="text-lg sm:text-xl opacity-60 font-serif font-medium text-white">
-              Proof of Work
+        {/* Header matching Parth's "Projects pinned up" */}
+        <div className="max-w-5xl mx-auto mb-8 flex items-end justify-between flex-wrap gap-4">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Projects <span className="font-serif italic font-normal text-orange-300">pinned up</span>
             </h2>
+            <div className="w-10 h-[2px] bg-white/80 mt-2" />
           </div>
 
-          {/* Category Filter Pills */}
           <div className="flex items-center gap-1.5 flex-wrap">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setFilterCategory(cat)}
-                className={`px-2.5 py-1 rounded-md text-xs font-mono transition-all ${
+                className={`px-3 py-1 rounded-full text-xs font-mono transition-all ${
                   filterCategory === cat
-                    ? 'bg-neutral-800 text-white border border-white/20'
-                    : 'text-neutral-400 hover:text-white hover:bg-neutral-800/40'
+                    ? 'bg-white text-slate-900 font-semibold shadow-md'
+                    : 'text-white/75 bg-white/[0.06] hover:bg-white/[0.14] border border-white/15'
                 }`}
               >
                 {cat}
@@ -48,73 +45,108 @@ export const Projects: React.FC = () => {
           </div>
         </div>
 
-        {/* Proof of Work Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 group">
+        {/* Pinned White Index Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project, idx) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              transition={{ duration: 0.35, delay: idx * 0.04 }}
+              className={`relative pt-2 ${
+                idx % 2 === 0 ? '-rotate-[0.6deg]' : 'rotate-[0.6deg]'
+              } hover:rotate-0 transition-transform duration-300`}
             >
+              {/* Red/Orange Pushpin */}
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-orange-400 to-red-600 border border-white/70 shadow-md" />
+
               <div
                 onClick={() => setSelectedProject(project)}
-                className="group/item cursor-pointer block w-full p-2 bg-neutral-900/70 border border-white/10 rounded-[14px] apple-glass-hover netflix-card-hover group-has-hover:opacity-50 group-has-hover:group-hover/item:opacity-100 shadow-xl"
+                className="cursor-pointer h-full p-3.5 rounded-xl bg-[#faf9f5] text-slate-900 border border-stone-200 shadow-[0_18px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_24px_50px_rgba(0,0,0,0.65)] transition-all flex flex-col justify-between group"
               >
-                {/* Project Image Preview - Full image visibility with object-contain */}
-                <div className="relative overflow-hidden rounded-lg w-full aspect-[16/9] bg-black/90 border border-white/5 flex items-center justify-center">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="rounded-lg w-full h-full object-contain transition-transform duration-500 group-hover/item:scale-105"
-                  />
-                  <div className="absolute top-2.5 right-2.5">
-                    <span className={`px-2 py-0.5 rounded-md backdrop-blur-md border text-[10px] font-mono ${
-                      project.status === 'Hackathon Winner'
-                        ? 'bg-red-950/80 border-red-500/40 text-red-200'
-                        : 'bg-black/80 border-white/15 text-slate-300'
-                    }`}>
-                      {project.status}
-                    </span>
+                <div>
+                  {/* Cover Image */}
+                  <div className="relative overflow-hidden rounded-lg w-full aspect-[16/9] bg-slate-950 border border-stone-200 mb-3">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
                   </div>
+
+                  {/* Title & Category */}
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-[#d95d39] transition-colors">
+                      {project.title}
+                    </h3>
+                  </div>
+
+                  {/* Coral Status / Award Line */}
+                  <p className="text-xs font-medium text-[#e05a3a] mt-0.5">
+                    {project.status} • {project.category}
+                  </p>
+
+                  {/* Short Description */}
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-2 mt-1.5">
+                    {project.shortDescription}
+                  </p>
                 </div>
 
-                {/* Card Title & Info */}
-                <div className="w-full px-2 pt-3 pb-2 flex items-center justify-between">
-                  <div>
-                    <h3 className="text-[15px] font-medium text-white/90 group-has-hover:group-hover/item:text-white flex items-center gap-1.5">
-                      <span>{project.title}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-has-hover:group-hover/item:opacity-100 transition-opacity" />
-                    </h3>
-                    <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">
-                      {project.shortDescription}
-                    </p>
+                {/* Bottom Action Icons */}
+                <div className="mt-3 pt-2.5 border-t border-stone-200 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="p-1.5 rounded-md bg-stone-100 hover:bg-stone-200 text-slate-700 transition-colors"
+                      title="GitHub Repository"
+                    >
+                      <FaGithub className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href={project.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="p-1.5 rounded-md bg-stone-100 hover:bg-stone-200 text-slate-700 transition-colors"
+                      title="Live Demo / Link"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    {project.demoVideoUrl && (
+                      <a
+                        href={project.demoVideoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="p-1.5 rounded-md bg-red-50 hover:bg-red-100 text-red-600 transition-colors"
+                        title="Demo Video"
+                      >
+                        <Play className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                   </div>
 
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="p-2 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-slate-300 hover:text-white transition-colors"
-                    title="View Source on GitHub"
-                  >
-                    <FaGithub className="w-3.5 h-3.5" />
-                  </a>
+                  <span className="text-[11px] font-mono font-semibold text-slate-500 group-hover:text-slate-900 transition-colors">
+                    Inspect →
+                  </span>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Modal Window for Active Project */}
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-
       </div>
+
+      {/* Project Interactive Modal */}
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 };
