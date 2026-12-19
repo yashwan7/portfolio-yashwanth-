@@ -17,6 +17,7 @@ export const GitHubStats: React.FC = () => {
   const username = 'yashwan7';
   const [viewMode, setViewMode] = useState<'heatmap' | 'activity'>('heatmap');
   const [showRepos, setShowRepos] = useState(false);
+  const [totalContributions, setTotalContributions] = useState<number>(953);
   const [profile, setProfile] = useState({
     publicRepos: 18,
     followers: 24,
@@ -64,10 +65,18 @@ export const GitHubStats: React.FC = () => {
   useEffect(() => {
     const fetchGitHub = async () => {
       try {
-        const [userRes, reposRes] = await Promise.all([
+        const [userRes, reposRes, contribRes] = await Promise.all([
           fetch(`https://api.github.com/users/${username}`),
           fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`),
+          fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`),
         ]);
+
+        if (contribRes.ok) {
+          const contribData = await contribRes.json();
+          if (typeof contribData?.total?.lastYear === 'number') {
+            setTotalContributions(contribData.total.lastYear);
+          }
+        }
 
         if (userRes.ok && reposRes.ok) {
           const userData = await userRes.json();
@@ -114,13 +123,13 @@ export const GitHubStats: React.FC = () => {
         <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
           <div className="flex items-center gap-2">
             <span className="text-xs sm:text-sm font-semibold text-slate-800">
-              GitHub Contributions
+              <strong className="font-bold text-slate-950">{totalContributions}</strong> contributions in the last year
             </span>
             <a
               href={PERSONAL_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono text-sky-600 hover:underline inline-flex items-center gap-1"
+              className="text-xs font-mono text-emerald-700 hover:underline inline-flex items-center gap-1"
             >
               @{username}
               <ExternalLink className="w-3 h-3" />
