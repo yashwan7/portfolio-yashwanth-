@@ -11,44 +11,57 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
   return (
-    <section id="home" className="pt-24 sm:pt-28 pb-8">
-      <div className="w-full max-w-5xl mx-auto sm:px-8 px-4">
+    <section id="home" className="pt-28 pb-8">
+      <div className="w-full max-w-5xl mx-auto sm:px-8 px-3.5">
 
         {/* Top Profile Row: Polaroid + Name/Headline + Scalloped Social Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="flex flex-col sm:flex-row items-start gap-6 sm:gap-8"
+          className="flex flex-col sm:flex-row items-start gap-5 sm:gap-8"
         >
-          {/* Tilted White Polaroid Photo with Pushpin */}
-          <div className="relative flex-shrink-0 -rotate-3 hover:rotate-0 transition-transform duration-300 mt-1">
-            {/* Red/Orange Pushpin */}
-            <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-orange-400 to-red-600 border border-white/60 shadow-md" />
-            <div className="w-28 h-32 sm:w-32 sm:h-36 bg-white p-2 pb-6 rounded-sm shadow-[0_18px_40px_rgba(0,0,0,0.6)] border border-slate-200">
-              <img
-                src="/images/pfp.jpg"
-                alt="Yashwanth Gowda S N"
-                className="w-full h-full object-cover rounded-[2px]"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src =
-                    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
-                }}
-              />
+          {/* Mobile Top Header: Polaroid + Name side-by-side on phone, normal on sm+ */}
+          <div className="flex items-center gap-4 sm:block w-full sm:w-auto">
+            {/* Tilted White Polaroid Photo with Pushpin */}
+            <div className="relative flex-shrink-0 -rotate-3 hover:rotate-0 transition-transform duration-300 mt-1">
+              {/* Red/Orange Pushpin */}
+              <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-orange-400 to-red-600 border border-white/60 shadow-md" />
+              <div className="w-24 h-28 sm:w-32 sm:h-36 bg-white p-1.5 sm:p-2 pb-4 sm:pb-6 rounded-sm shadow-[0_18px_40px_rgba(0,0,0,0.6)] border border-slate-200">
+                <img
+                  src="/images/pfp.jpg"
+                  alt="Yashwanth Gowda S N"
+                  className="w-full h-full object-cover rounded-[2px]"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src =
+                      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Mobile-only Name & Headline beside Polaroid */}
+            <div className="sm:hidden flex-1 min-w-0">
+              <h1 className="text-2xl font-bold text-white tracking-tight leading-tight">
+                Yashwanth Gowda S N
+              </h1>
+              <p className="mt-1 text-[11px] font-mono text-orange-300/90 leading-snug">
+                CCE @ KSIT&apos;29 • 9x Hackathon Winner • Backend &amp; Edge AI
+              </p>
             </div>
           </div>
 
           {/* Right Column: Name + Socials + Sticky Note + Taped GitHub Card */}
           <div className="flex-1 w-full min-w-0">
-            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-5">
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-3.5 sm:gap-4 mb-5">
               <div>
-                <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                <h1 className="hidden sm:block text-3xl sm:text-4xl font-bold text-white tracking-tight">
                   Yashwanth Gowda S N
                 </h1>
-                <p className="mt-1 text-xs sm:text-sm font-mono text-orange-300/90 tracking-wide">
+                <p className="hidden sm:block mt-1 text-xs sm:text-sm font-mono text-orange-300/90 tracking-wide">
                   CCE @ KSIT&apos;29 • 9x Hackathon Winner • Backend &amp; Edge AI Developer
                 </p>
-                <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                <div className="sm:mt-2.5 flex flex-wrap items-center gap-2">
                   <button
                     onClick={onOpenResumeModal}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-white bg-white/[0.08] hover:bg-white/[0.16] border border-white/20 transition-all"

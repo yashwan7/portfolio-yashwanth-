@@ -64,27 +64,32 @@ export const Achievements: React.FC = () => {
   return (
     <section id="achievements" className="py-10 relative overflow-hidden">
       {/* Minimal Header matching Parth's Hackathons 🏆 */}
-      <div className="max-w-5xl mx-auto sm:px-8 px-4 mb-4">
-        <div className="flex items-center gap-3">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-            Hackathons
-          </h2>
-          <span className="w-8 h-8 rounded-full bg-white text-orange-500 flex items-center justify-center shadow-md">
-            <Trophy className="w-4 h-4" />
-          </span>
+      <div className="max-w-5xl mx-auto sm:px-8 px-4 mb-4 flex items-end justify-between">
+        <div>
+          <div className="flex items-center gap-3">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Hackathons
+            </h2>
+            <span className="w-8 h-8 rounded-full bg-white text-orange-500 flex items-center justify-center shadow-md">
+              <Trophy className="w-4 h-4" />
+            </span>
+          </div>
+          <div className="w-10 h-[2px] bg-white/80 mt-2" />
         </div>
-        <div className="w-10 h-[2px] bg-white/80 mt-2" />
+        <span className="lg:hidden text-[10px] font-mono text-emerald-200/75 bg-white/[0.06] px-2.5 py-1 rounded-full border border-white/10">
+          Swipe cards →
+        </span>
       </div>
 
       {/* Full-Width 2 Rows of 5 Clipped Cards on Curved Rope with Fairy Lights */}
       <div className="w-full px-3 sm:px-6 lg:px-8 space-y-12">
         {rows.map((rowItems, rowIdx) => (
           <div key={`wire-row-${rowIdx}`} className="relative pt-6">
-            {/* Curved Sagging Rope + Dangling Fairy Lights SVG (Desktop) */}
+            {/* Curved Sagging Rope + Dangling Fairy Lights SVG */}
             <svg
               viewBox="0 0 1440 70"
               preserveAspectRatio="none"
-              className="hidden lg:block absolute top-0 left-0 w-full h-[64px] pointer-events-none z-10 overflow-visible"
+              className="block absolute top-1 lg:top-0 left-0 w-full h-[46px] lg:h-[64px] pointer-events-none z-10 overflow-visible"
             >
               <defs>
                 <filter id={`bulb-glow-${rowIdx}`} x="-150%" y="-150%" width="400%" height="400%">
@@ -172,11 +177,11 @@ export const Achievements: React.FC = () => {
               ))}
             </svg>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 relative z-20">
+            <div className="flex lg:grid lg:grid-cols-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-4 lg:gap-5 px-2 lg:px-0 pb-3 lg:pb-0 relative z-20 scrollbar-none">
               {rowItems.map((item, idx) => (
                 <div
                   key={`clip-${item.id}`}
-                  className={`relative flex flex-col items-center ${cardSagOffsets[idx] || ''} ${
+                  className={`w-[68vw] max-w-[250px] lg:w-full lg:max-w-none flex-shrink-0 snap-center relative flex flex-col items-center ${cardSagOffsets[idx] || ''} ${
                     (idx + rowIdx) % 2 === 0 ? 'animate-clip-swing' : 'animate-clip-swing-alt'
                   }`}
                   style={{ animationDelay: `${(idx + rowIdx * 2) * 0.4}s` }}
@@ -258,11 +263,11 @@ export const Achievements: React.FC = () => {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
+        <div className="flex lg:grid lg:grid-cols-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-3 lg:gap-3.5 pb-3 lg:pb-0 scrollbar-none">
           {ACHIEVEMENTS.map((item) => (
             <div
               key={`detail-${item.id}`}
-              className="p-3.5 rounded-xl bg-[#072119]/90 border border-white/15 hover:border-orange-300/50 transition-all flex flex-col justify-between shadow-lg"
+              className="w-[78vw] max-w-[290px] lg:w-full lg:max-w-none flex-shrink-0 snap-center p-3.5 rounded-xl bg-[#072119]/90 border border-white/15 hover:border-orange-300/50 transition-all flex flex-col justify-between shadow-lg"
             >
               <div>
                 <div className="flex items-center justify-between gap-1.5 mb-1.5">

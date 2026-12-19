@@ -250,6 +250,13 @@
   background-attachment: fixed;
 }
 
+@media (max-width: 768px) {
+  .bg-cutting-mat {
+    background-attachment: scroll;
+    background-size: 100% 100%, 100% 100%, 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  }
+}
+
 /* Hanging Clip Pendulum Swing Animations */
 @keyframes clipSwing {
   0%, 100% {

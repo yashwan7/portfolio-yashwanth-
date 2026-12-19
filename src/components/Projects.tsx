@@ -45,8 +45,8 @@ export const Projects: React.FC = () => {
           </div>
         </div>
 
-        {/* Pinned White Index Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Pinned White Index Cards Grid (Swipeable on Phone, 3-col on Laptop) */}
+        <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 overflow-x-auto sm:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 pb-3 sm:pb-0 scrollbar-none">
           {filteredProjects.map((project, idx) => (
             <motion.div
               key={project.id}
@@ -54,7 +54,7 @@ export const Projects: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: idx * 0.04 }}
-              className={`relative pt-2 ${
+              className={`w-[82vw] max-w-[330px] sm:w-full sm:max-w-none flex-shrink-0 snap-center relative pt-2 ${
                 idx % 2 === 0 ? '-rotate-[0.6deg]' : 'rotate-[0.6deg]'
               } hover:rotate-0 transition-transform duration-300`}
             >

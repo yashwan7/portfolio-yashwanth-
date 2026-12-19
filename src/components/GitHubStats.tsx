@@ -114,11 +114,11 @@ export const GitHubStats: React.FC = () => {
       className="relative mt-6 rotate-[0.4deg] hover:rotate-0 transition-transform duration-300"
     >
       {/* Translucent Masking Tape Strips */}
-      <div className="absolute -top-3 left-10 z-20 w-16 h-6 bg-[#e6cb91]/80 -rotate-6 shadow-sm pointer-events-none" />
-      <div className="absolute -top-3 right-12 z-20 w-16 h-6 bg-[#e6cb91]/80 rotate-6 shadow-sm pointer-events-none" />
+      <div className="absolute -top-2.5 left-6 sm:left-10 z-20 w-12 sm:w-16 h-5 sm:h-6 bg-[#e6cb91]/80 -rotate-6 shadow-sm pointer-events-none" />
+      <div className="absolute -top-2.5 right-6 sm:right-12 z-20 w-12 sm:w-16 h-5 sm:h-6 bg-[#e6cb91]/80 rotate-6 shadow-sm pointer-events-none" />
 
       {/* White Taped Paper Card */}
-      <div className="rounded-xl bg-[#f8fafc] text-slate-900 p-4 sm:p-5 shadow-[0_22px_50px_rgba(0,0,0,0.55)] border border-slate-200">
+      <div className="rounded-xl bg-[#f8fafc] text-slate-900 p-3.5 sm:p-5 shadow-[0_22px_50px_rgba(0,0,0,0.55)] border border-slate-200">
         {/* Card Header */}
         <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
           <div className="flex items-center gap-2">
@@ -186,7 +186,9 @@ export const GitHubStats: React.FC = () => {
 
         {/* Bottom Repo Toggle Bar */}
         <div className="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between flex-wrap gap-2 text-[11px] font-mono text-slate-500">
-          <span>OSS &amp; Featured Repositories:</span>
+          <span>
+            OSS &amp; Featured Repos <span className="sm:hidden text-slate-400">(swipe graph →)</span>
+          </span>
 
           <button
             onClick={() => setShowRepos((prev) => !prev)}
