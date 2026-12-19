@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { GitBranch, Star, Users, BookMarked, ExternalLink, Activity, Grid3X3 } from 'lucide-react';
+import { GitBranch, Star, ExternalLink, Activity, Grid3X3 } from 'lucide-react';
 
 interface GitHubRepo {
   id: number;
@@ -184,26 +184,13 @@ export const GitHubStats: React.FC = () => {
           )}
         </div>
 
-        {/* Bottom Stats & Repo Toggle Bar */}
-        <div className="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between flex-wrap gap-2 text-[11px] font-mono text-slate-600">
-          <div className="flex items-center gap-3 flex-wrap">
-            <span className="inline-flex items-center gap-1">
-              <BookMarked className="w-3.5 h-3.5 text-sky-600" />
-              <strong className="text-slate-900">{profile.publicRepos}+</strong> repos
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Star className="w-3.5 h-3.5 text-amber-500" />
-              <strong className="text-slate-900">{profile.totalStars}</strong> stars
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Users className="w-3.5 h-3.5 text-emerald-600" />
-              <strong className="text-slate-900">{profile.followers}</strong> followers
-            </span>
-          </div>
+        {/* Bottom Repo Toggle Bar */}
+        <div className="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between flex-wrap gap-2 text-[11px] font-mono text-slate-500">
+          <span>OSS &amp; Featured Repositories:</span>
 
           <button
             onClick={() => setShowRepos((prev) => !prev)}
-            className="text-[11px] font-mono font-semibold text-sky-700 hover:text-sky-900 underline"
+            className="text-[11px] font-mono font-semibold text-emerald-700 hover:text-emerald-900 underline"
           >
             {showRepos ? 'Hide Top Repos ↑' : 'View Top Repos ↓'}
           </button>
