@@ -108,7 +108,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
                 <li className="flex items-start gap-2.5">
                   <span className="text-orange-600 font-bold mt-0.5">•</span>
                   <span>
-                    I am a B.E. <strong className="font-semibold text-slate-950">Computer &amp; Communication Engineering (CCE)</strong> student at <strong className="font-semibold text-slate-950">KSIT, Bengaluru</strong> (2025–2029), previously studied <strong className="font-semibold text-slate-950">ECE at RNS</strong>.
+                    I am a B.E. <strong className="font-semibold text-slate-950">Computer &amp; Communication Engineering (CCE)</strong> student at <strong className="font-semibold text-slate-950">KSIT, Bengaluru</strong> (2025–2029), after completing <strong className="font-semibold text-slate-950">PUC (11th &amp; 12th, PCME — Electronics) at RNS</strong>.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">

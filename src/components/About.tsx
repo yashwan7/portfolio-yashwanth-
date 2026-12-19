@@ -71,14 +71,19 @@ export const About: React.FC = () => {
                 <GraduationCap className="w-5 h-5 text-amber-700" />
               </div>
               <div className="flex-1">
-                <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                  RNS (Prior Track)
-                </h3>
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                    RNS (Pre-University • 11th &amp; 12th)
+                  </h3>
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">
+                    PUC
+                  </span>
+                </div>
                 <p className="text-xs font-medium text-[#d95d39] mt-0.5">
-                  Electronics &amp; Communication Engineering (ECE)
+                  PCME — Physics, Chemistry, Mathematics &amp; Electronics
                 </p>
                 <p className="text-xs text-slate-600 mt-1">
-                  Strong foundations in embedded hardware, circuits &amp; communication systems
+                  Completed Class 11 &amp; 12 with Electronics, building early hardware &amp; circuit foundations
                 </p>
               </div>
             </div>
