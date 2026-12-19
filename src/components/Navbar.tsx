@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-3 pointer-events-none">
       <nav
         aria-label="Primary Navigation"
-        className="pointer-events-auto inline-flex items-center gap-0.5 sm:gap-1 p-1.5 rounded-full bg-white/[0.08] backdrop-blur-2xl border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.55)] max-w-[96vw] overflow-x-auto scrollbar-none"
+        className="pointer-events-auto inline-flex items-center gap-0.5 sm:gap-1 p-1.5 rounded-full bg-white/[0.08] backdrop-blur-2xl border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.55)] max-w-[96vw]"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = activeTab === item.id;
@@ -62,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
                   <motion.span
                     layoutId="activeNavGlow"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-6 sm:w-7 h-[3px] rounded-full bg-white shadow-[0_0_12px_2px_rgba(255,255,255,0.85)]"
+                    className="absolute -top-[7px] left-0 right-0 mx-auto w-6 sm:w-7 h-[3px] rounded-full bg-white shadow-[0_0_12px_2px_rgba(255,255,255,0.85)]"
                   />
                 </>
               )}
