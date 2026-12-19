@@ -13,12 +13,27 @@ export const Achievements: React.FC = () => {
   const cardSagOffsets = ['lg:mt-0', 'lg:mt-3', 'lg:mt-5', 'lg:mt-3', 'lg:mt-0'];
   const clipTilts = ['-rotate-6', 'rotate-3', '-rotate-3', 'rotate-6', '-rotate-6'];
 
-  // 18 fairy lights spaced evenly along the curved rope
-  const bulbs = Array.from({ length: 18 }).map((_, i) => {
-    const t = 0.04 + (i / 17) * 0.92;
-    const x = t * 1440;
-    const y = getCurveY(t);
-    return { x, y, delay: `${(i % 6) * 0.28}s` };
+  // Scalloped fairy-light loops wrapped around the curved twine rope
+  const loopCount = 16;
+  const wrapLoops = Array.from({ length: loopCount }).map((_, i) => {
+    const t0 = 0.03 + (i / loopCount) * 0.94;
+    const t1 = 0.03 + ((i + 1) / loopCount) * 0.94;
+    const tMid = (t0 + t1) / 2;
+
+    const x0 = t0 * 1440;
+    const y0 = getCurveY(t0);
+    const x1 = t1 * 1440;
+    const y1 = getCurveY(t1);
+    const xMid = tMid * 1440;
+    const yMid = getCurveY(tMid);
+
+    // At t=0.5 of quadratic Bezier Q(x0,y0 -> xMid,yMid+22 -> x1,y1), the loop bottom is yMid + 11
+    return {
+      path: `M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${xMid.toFixed(1)} ${(yMid + 22).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`,
+      bulbX: xMid,
+      bulbY: yMid + 11,
+      delay: `${(i % 6) * 0.25}s`,
+    };
   });
 
   return (
@@ -57,44 +72,55 @@ export const Achievements: React.FC = () => {
               </defs>
 
               {/* Left & Right Masking Tape */}
-              <rect x="18" y="3" width="38" height="16" fill="rgba(217, 192, 140, 0.55)" transform="rotate(-12 37 11)" />
-              <rect x="1384" y="3" width="38" height="16" fill="rgba(217, 192, 140, 0.55)" transform="rotate(12 1403 11)" />
+              <rect x="14" y="2" width="44" height="18" fill="rgba(217, 192, 140, 0.55)" transform="rotate(-14 36 11)" />
+              <rect x="1382" y="2" width="44" height="18" fill="rgba(217, 192, 140, 0.55)" transform="rotate(14 1404 11)" />
 
-              {/* Curved Twine Rope */}
+              {/* Thick Curved Twine Rope */}
               <path
                 d="M 0 10 Q 720 44 1440 10"
                 fill="none"
-                stroke="#b89862"
-                strokeWidth="2.4"
+                stroke="#8f6c41"
+                strokeWidth="4.2"
                 strokeLinecap="round"
               />
-              {/* Subtle Fairy Light Wire */}
               <path
-                d="M 0 12 Q 720 47 1440 12"
+                d="M 0 9 Q 720 43 1440 9"
                 fill="none"
-                stroke="rgba(255,255,255,0.22)"
-                strokeWidth="1"
+                stroke="#bfa070"
+                strokeWidth="1.4"
+                strokeLinecap="round"
               />
 
-              {/* Dangling Warm Fairy Light Bulbs */}
-              {bulbs.map((bulb, bIdx) => (
+              {/* Wrapped Scalloped Fairy-Light Wire + Teardrop Bulbs */}
+              {wrapLoops.map((loop, bIdx) => (
                 <g key={bIdx}>
-                  <line
-                    x1={bulb.x}
-                    y1={bulb.y}
-                    x2={bulb.x}
-                    y2={bulb.y + 10}
-                    stroke="rgba(255,255,255,0.35)"
-                    strokeWidth="1"
+                  {/* Draping wire loop wrapping around the rope */}
+                  <path
+                    d={loop.path}
+                    fill="none"
+                    stroke="#a88454"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
                   />
-                  <circle
-                    cx={bulb.x}
-                    cy={bulb.y + 13}
-                    r="3.2"
-                    fill="#fde68a"
+                  {/* Tiny bulb socket */}
+                  <rect
+                    x={loop.bulbX - 2}
+                    y={loop.bulbY - 1}
+                    width="4"
+                    height="3.5"
+                    rx="1"
+                    fill="#d6c5a9"
+                  />
+                  {/* Warm glowing teardrop bulb */}
+                  <ellipse
+                    cx={loop.bulbX}
+                    cy={loop.bulbY + 5.5}
+                    rx="3"
+                    ry="4.2"
+                    fill="#fef08a"
                     filter={`url(#bulb-glow-${rowIdx})`}
                     className="animate-pulse"
-                    style={{ animationDelay: bulb.delay }}
+                    style={{ animationDelay: loop.delay }}
                   />
                 </g>
               ))}
