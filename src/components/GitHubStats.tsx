@@ -168,7 +168,7 @@ export const GitHubStats: React.FC = () => {
             <img
               src={`https://ghchart.rshah.org/22c55e/${username}`}
               alt={`${username}'s GitHub Contributions`}
-              className="w-full max-w-5xl min-w-[600px] h-auto"
+              className="w-full min-w-[600px] h-auto"
               loading="lazy"
               onError={(e) => {
                 (e.target as HTMLImageElement).src = `https://github-readme-activity-graph.vercel.app/graph?username=${username}&theme=github-light&hide_border=true`;
@@ -178,7 +178,7 @@ export const GitHubStats: React.FC = () => {
             <img
               src={`https://github-readme-activity-graph.vercel.app/graph?username=${username}&bg_color=f8fafc&color=16a34a&line=16a34a&point=0f172a&area=true&hide_border=true`}
               alt={`${username}'s GitHub Activity Curve`}
-              className="w-full max-w-5xl min-w-[600px] h-auto rounded"
+              className="w-full min-w-[600px] h-auto rounded"
               loading="lazy"
             />
           )}

@@ -28,7 +28,7 @@ export const About: React.FC = () => {
 
   return (
     <section id="about" className="py-10 relative">
-      <div className="max-w-5xl mx-auto sm:px-8 px-4">
+      <div className="max-w-7xl mx-auto sm:px-8 px-4">
         <div className="relative rounded-xl bg-[#f8fafc] text-slate-900 p-6 sm:p-8 shadow-[0_22px_50px_rgba(0,0,0,0.55)] border border-slate-200">
           {/* Masking Tape Strips */}
           <div className="absolute -top-3 left-10 w-16 h-6 bg-[#e6cb91]/85 -rotate-6 shadow-sm pointer-events-none" />

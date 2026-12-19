@@ -20,7 +20,7 @@ export const Projects: React.FC = () => {
       <div className="w-full px-3 sm:px-6 lg:px-8">
         
         {/* Header matching Parth's "Projects pinned up" */}
-        <div className="max-w-5xl mx-auto mb-8 flex items-end justify-between flex-wrap gap-4">
+        <div className="max-w-7xl mx-auto mb-8 flex items-end justify-between flex-wrap gap-4">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
               Projects <span className="font-serif italic font-normal text-orange-300">pinned up</span>
