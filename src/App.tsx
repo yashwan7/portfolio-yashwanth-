@@ -45,12 +45,12 @@ export const App: React.FC = () => {
       />
 
       {/* Main Outer Container Frame */}
-      <div id="main-portfolio" className="relative mx-auto max-w-4xl min-h-screen">
+      <div id="main-portfolio" className="relative mx-auto max-w-6xl min-h-screen">
         
         {/* Left Side Hatched Border Column */}
-        <div className="absolute left-0 top-0 w-[60px] h-full overflow-hidden sm:block hidden pointer-events-none z-10">
+        <div className="absolute left-0 top-0 w-[28px] h-full overflow-hidden sm:block hidden pointer-events-none z-10">
           <div
-            className="absolute opacity-[0.05] inset-0 w-[60px] h-full border-r border-white"
+            className="absolute opacity-[0.05] inset-0 w-[28px] h-full border-r border-white"
             style={{
               backgroundImage: 'repeating-linear-gradient(-45deg, transparent, transparent 2px, currentColor 2px, currentColor 3px, transparent 3px, transparent 6px)'
             }}
@@ -58,9 +58,9 @@ export const App: React.FC = () => {
         </div>
 
         {/* Right Side Hatched Border Column */}
-        <div className="absolute right-0 top-0 w-[60px] h-full overflow-hidden sm:block hidden pointer-events-none z-10">
+        <div className="absolute right-0 top-0 w-[28px] h-full overflow-hidden sm:block hidden pointer-events-none z-10">
           <div
-            className="absolute opacity-[0.05] inset-0 w-[60px] h-full border-l border-white"
+            className="absolute opacity-[0.05] inset-0 w-[28px] h-full border-l border-white"
             style={{
               backgroundImage: 'repeating-linear-gradient(-45deg, transparent, transparent 2px, currentColor 2px, currentColor 3px, transparent 3px, transparent 6px)'
             }}
@@ -68,7 +68,7 @@ export const App: React.FC = () => {
         </div>
 
         {/* Inner Content Area */}
-        <div className="mx-auto sm:w-[calc(100%-120px)] w-full max-w-4xl relative">
+        <div className="mx-auto sm:w-[calc(100%-56px)] w-full max-w-6xl relative">
           <main id="main-content">
             <Hero onOpenResumeModal={() => setIsResumeModalOpen(true)} />
 

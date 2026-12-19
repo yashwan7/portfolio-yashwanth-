@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 w-full">
-      <div className={`mx-auto w-full max-w-4xl px-4 py-3 transition-all duration-300 ${
+      <div className={`mx-auto w-full max-w-6xl px-4 sm:px-8 py-3 transition-all duration-300 ${
         scrolled ? 'bg-[#121212]/80 backdrop-blur-md border-b border-white/[0.06]' : 'bg-transparent'
       }`}>
         <div className="flex items-center justify-between">
