@@ -13,26 +13,51 @@ export const Achievements: React.FC = () => {
   const cardSagOffsets = ['lg:mt-0', 'lg:mt-3', 'lg:mt-5', 'lg:mt-3', 'lg:mt-0'];
   const clipTilts = ['-rotate-6', 'rotate-3', '-rotate-3', 'rotate-6', '-rotate-6'];
 
-  // Scalloped fairy-light loops wrapped around the curved twine rope
-  const loopCount = 16;
-  const wrapLoops = Array.from({ length: loopCount }).map((_, i) => {
-    const t0 = 0.03 + (i / loopCount) * 0.94;
-    const t1 = 0.03 + ((i + 1) / loopCount) * 0.94;
+  // Organic, non-uniform scalloped fairy-light loops wrapped around the curved twine rope
+  const loopSpecs = [
+    { span: 0.055, sag: 18, sway: -4, tilt: -6 },
+    { span: 0.068, sag: 26, sway: 5, tilt: 4 },
+    { span: 0.052, sag: 16, sway: -3, tilt: -3 },
+    { span: 0.072, sag: 29, sway: 6, tilt: 5 },
+    { span: 0.058, sag: 20, sway: -5, tilt: -4 },
+    { span: 0.064, sag: 24, sway: 4, tilt: 3 },
+    { span: 0.050, sag: 15, sway: -2, tilt: -5 },
+    { span: 0.070, sag: 28, sway: 5, tilt: 4 },
+    { span: 0.060, sag: 21, sway: -4, tilt: -3 },
+    { span: 0.066, sag: 25, sway: 3, tilt: 6 },
+    { span: 0.054, sag: 17, sway: -5, tilt: -4 },
+    { span: 0.071, sag: 27, sway: 4, tilt: 3 },
+    { span: 0.056, sag: 19, sway: -3, tilt: -5 },
+    { span: 0.065, sag: 23, sway: 5, tilt: 4 },
+    { span: 0.058, sag: 18, sway: -4, tilt: -3 },
+  ];
+
+  const totalSpan = loopSpecs.reduce((acc, s) => acc + s.span, 0);
+  let cursorT = 0.025;
+  const wrapLoops = loopSpecs.map((spec, i) => {
+    const normSpan = (spec.span / totalSpan) * 0.95;
+    const t0 = cursorT;
+    const t1 = cursorT + normSpan;
+    cursorT = t1;
     const tMid = (t0 + t1) / 2;
 
     const x0 = t0 * 1440;
     const y0 = getCurveY(t0);
     const x1 = t1 * 1440;
     const y1 = getCurveY(t1);
-    const xMid = tMid * 1440;
-    const yMid = getCurveY(tMid);
+    const xCtrl = tMid * 1440 + spec.sway;
+    const yCtrl = getCurveY(tMid) + spec.sag;
 
-    // At t=0.5 of quadratic Bezier Q(x0,y0 -> xMid,yMid+22 -> x1,y1), the loop bottom is yMid + 11
+    // Exact midpoint (t=0.5) on quadratic Bezier
+    const bulbX = 0.25 * x0 + 0.5 * xCtrl + 0.25 * x1;
+    const bulbY = 0.25 * y0 + 0.5 * yCtrl + 0.25 * y1;
+
     return {
-      path: `M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${xMid.toFixed(1)} ${(yMid + 22).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`,
-      bulbX: xMid,
-      bulbY: yMid + 11,
-      delay: `${(i % 6) * 0.25}s`,
+      path: `M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${xCtrl.toFixed(1)} ${yCtrl.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`,
+      bulbX,
+      bulbY,
+      tilt: spec.tilt,
+      delay: `${(i % 5) * 0.35}s`,
     };
   });
 
@@ -62,66 +87,87 @@ export const Achievements: React.FC = () => {
               className="hidden lg:block absolute top-0 left-0 w-full h-[64px] pointer-events-none z-10 overflow-visible"
             >
               <defs>
-                <filter id={`bulb-glow-${rowIdx}`} x="-100%" y="-100%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <filter id={`bulb-glow-${rowIdx}`} x="-150%" y="-150%" width="400%" height="400%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
                   <feMerge>
                     <feMergeNode in="blur" />
                     <feMergeNode in="SourceGraphic" />
                   </feMerge>
                 </filter>
+                <radialGradient id={`bulb-halo-${rowIdx}`} cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="rgba(254, 240, 138, 0.55)" />
+                  <stop offset="50%" stopColor="rgba(251, 191, 36, 0.2)" />
+                  <stop offset="100%" stopColor="rgba(251, 191, 36, 0)" />
+                </radialGradient>
               </defs>
 
               {/* Left & Right Masking Tape */}
-              <rect x="14" y="2" width="44" height="18" fill="rgba(217, 192, 140, 0.55)" transform="rotate(-14 36 11)" />
-              <rect x="1382" y="2" width="44" height="18" fill="rgba(217, 192, 140, 0.55)" transform="rotate(14 1404 11)" />
+              <rect x="14" y="2" width="44" height="18" fill="rgba(217, 192, 140, 0.52)" transform="rotate(-14 36 11)" />
+              <rect x="1382" y="2" width="44" height="18" fill="rgba(217, 192, 140, 0.52)" transform="rotate(14 1404 11)" />
 
-              {/* Thick Curved Twine Rope */}
+              {/* Natural Curved Twine Rope */}
               <path
                 d="M 0 10 Q 720 44 1440 10"
                 fill="none"
-                stroke="#8f6c41"
-                strokeWidth="4.2"
+                stroke="#8c693e"
+                strokeWidth="3.4"
                 strokeLinecap="round"
               />
               <path
-                d="M 0 9 Q 720 43 1440 9"
+                d="M 0 9.2 Q 720 43.2 1440 9.2"
                 fill="none"
                 stroke="#bfa070"
-                strokeWidth="1.4"
+                strokeWidth="1"
                 strokeLinecap="round"
               />
 
-              {/* Wrapped Scalloped Fairy-Light Wire + Teardrop Bulbs */}
+              {/* Wrapped Organic Fairy-Light Wire + Glowing Bulbs */}
               {wrapLoops.map((loop, bIdx) => (
                 <g key={bIdx}>
-                  {/* Draping wire loop wrapping around the rope */}
                   <path
                     d={loop.path}
                     fill="none"
-                    stroke="#a88454"
-                    strokeWidth="1.4"
+                    stroke="#a17d4d"
+                    strokeWidth="1.2"
                     strokeLinecap="round"
                   />
-                  {/* Tiny bulb socket */}
-                  <rect
-                    x={loop.bulbX - 2}
-                    y={loop.bulbY - 1}
-                    width="4"
-                    height="3.5"
-                    rx="1"
-                    fill="#d6c5a9"
-                  />
-                  {/* Warm glowing teardrop bulb */}
-                  <ellipse
-                    cx={loop.bulbX}
-                    cy={loop.bulbY + 5.5}
-                    rx="3"
-                    ry="4.2"
-                    fill="#fef08a"
-                    filter={`url(#bulb-glow-${rowIdx})`}
-                    className="animate-pulse"
-                    style={{ animationDelay: loop.delay }}
-                  />
+                  <g transform={`rotate(${loop.tilt} ${loop.bulbX.toFixed(1)} ${loop.bulbY.toFixed(1)})`}>
+                    {/* Soft ambient warm glow halo */}
+                    <circle
+                      cx={loop.bulbX}
+                      cy={loop.bulbY + 5}
+                      r="14"
+                      fill={`url(#bulb-halo-${rowIdx})`}
+                      className="animate-pulse"
+                      style={{ animationDelay: loop.delay }}
+                    />
+                    {/* Tiny bulb socket */}
+                    <rect
+                      x={loop.bulbX - 2}
+                      y={loop.bulbY - 1}
+                      width="4"
+                      height="3.5"
+                      rx="1"
+                      fill="#cfc0a6"
+                    />
+                    {/* Glowing teardrop bulb */}
+                    <ellipse
+                      cx={loop.bulbX}
+                      cy={loop.bulbY + 5.5}
+                      rx="3"
+                      ry="4.2"
+                      fill="#fde68a"
+                      filter={`url(#bulb-glow-${rowIdx})`}
+                    />
+                    {/* Warm-white inner filament core */}
+                    <ellipse
+                      cx={loop.bulbX}
+                      cy={loop.bulbY + 5}
+                      rx="1.4"
+                      ry="2"
+                      fill="#ffffff"
+                    />
+                  </g>
                 </g>
               ))}
             </svg>
@@ -135,13 +181,13 @@ export const Achievements: React.FC = () => {
                   }`}
                   style={{ animationDelay: `${(idx + rowIdx * 2) * 0.4}s` }}
                 >
-                  {/* Tilted 3D Wooden Clothespin */}
-                  <div className={`relative z-30 flex flex-col items-center -mb-3 ${clipTilts[idx] || ''}`}>
-                    <div className="w-3.5 h-8 rounded-[2px] bg-gradient-to-b from-[#e6b15c] via-[#cc8c33] to-[#9b6218] border border-amber-200/45 shadow-[0_4px_10px_rgba(0,0,0,0.5)] flex flex-col justify-between py-1.5 items-center relative">
+                  {/* Slightly Longer Tilted 3D Wooden Clothespin */}
+                  <div className={`relative z-30 flex flex-col items-center -mt-2 -mb-3.5 ${clipTilts[idx] || ''}`}>
+                    <div className="w-4 h-10 rounded-[2px] bg-gradient-to-b from-[#e6b15c] via-[#cc8c33] to-[#9b6218] border border-amber-200/45 shadow-[0_5px_12px_rgba(0,0,0,0.55)] flex flex-col justify-between py-2 items-center relative">
                       {/* Center wooden split line */}
                       <span className="absolute inset-y-1 left-1/2 -translate-x-1/2 w-[1px] bg-black/20" />
                       {/* Metal spring coil */}
-                      <span className="w-full h-[2px] bg-slate-300/80 z-10" />
+                      <span className="w-full h-[2px] bg-slate-300/85 z-10" />
                       <span className="w-full h-[1.5px] bg-black/25 z-10" />
                     </div>
                   </div>
