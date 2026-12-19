@@ -11,6 +11,8 @@ const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About', href: '#about' },
   { id: 'projects', label: 'Work', href: '#projects' },
+  { id: 'certificates', label: 'Certs', href: '#certificates' },
+  { id: 'achievements', label: 'Wins', href: '#achievements' },
   { id: 'contact', label: 'Links', href: '#contact' },
 ];
 
@@ -37,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-3 pointer-events-none">
       <nav
         aria-label="Primary Navigation"
-        className="pointer-events-auto inline-flex items-center gap-0.5 sm:gap-1 p-1.5 rounded-full bg-white/[0.08] backdrop-blur-2xl border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+        className="pointer-events-auto inline-flex items-center gap-0.5 sm:gap-1 p-1.5 rounded-full bg-white/[0.08] backdrop-blur-2xl border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.55)] max-w-[96vw] overflow-x-auto scrollbar-none"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = activeTab === item.id;
@@ -46,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
               key={item.id}
               href={item.href}
               onClick={() => setActiveTab(item.id)}
-              className={`relative px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 ${
+              className={`relative px-2.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-sm font-medium transition-colors duration-200 whitespace-nowrap ${
                 isActive ? 'text-white' : 'text-slate-300/80 hover:text-white'
               }`}
             >
