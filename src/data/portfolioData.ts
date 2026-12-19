@@ -550,7 +550,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: "ach-techsphere-2026",
     title: "Runner-Up Winner — TechSphere 2026",
     subtitle: "Inter-College Technical Competition (4-Round Challenge)",
-    organization: "Veritas Society & CSI, JAIN Faculty of Engineering and Technology, Bengaluru",
+    organization: "JAIN University (Veritas Society & CSI), Bengaluru",
     date: "December 2026",
     type: "Competition",
     description: "Secured the Runner-Up (Winner Podium) position at TechSphere 2026, an inter-college technical competition organized by the Veritas Society and Computer Society of India (CSI) at JAIN Faculty of Engineering and Technology, Bengaluru. Competed across four rounds: TechQuest (DSA, OS & OSI Model), Website Debugging (identifying and fixing code errors), Web-A-Thon (developed OrthoTwin, an AI-powered medical solution for 3D bone reconstruction from CT scans), and CyberTrace (cybersecurity investigation and USB forensics).",
