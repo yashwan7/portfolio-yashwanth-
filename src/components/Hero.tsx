@@ -12,7 +12,7 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
   return (
     <section id="home" className="pt-24 sm:pt-28 pb-10">
-      <div className="w-full sm:px-8 px-4 max-w-5xl mx-auto">
+      <div className="w-full sm:px-8 px-4">
 
         {/* Top Profile Row: Polaroid + Name/Headline + Scalloped Social Buttons */}
         <motion.div

@@ -27,7 +27,7 @@ export const About: React.FC = () => {
 
   return (
     <section id="about" className="py-20 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full sm:px-8 px-4">
         
         {/* Section Heading - Lakshya style */}
         <motion.div

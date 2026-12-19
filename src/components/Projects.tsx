@@ -48,8 +48,8 @@ export const Projects: React.FC = () => {
           </div>
         </div>
 
-        {/* Proof of Work Grid - Lakshya style hover effects */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 group">
+        {/* Proof of Work Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 group">
           {filteredProjects.map((project, idx) => (
             <motion.div
               key={project.id}

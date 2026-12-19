@@ -43,31 +43,10 @@ export const App: React.FC = () => {
         onToggleSakura={() => setSakuraEnabled((prev) => !prev)}
       />
 
-      {/* Main Outer Container Frame */}
-      <div id="main-portfolio" className="relative mx-auto max-w-6xl min-h-screen">
-        
-        {/* Left Side Hatched Border Column */}
-        <div className="absolute left-0 top-0 w-[28px] h-full overflow-hidden sm:block hidden pointer-events-none z-10">
-          <div
-            className="absolute opacity-[0.05] inset-0 w-[28px] h-full border-r border-white"
-            style={{
-              backgroundImage: 'repeating-linear-gradient(-45deg, transparent, transparent 2px, currentColor 2px, currentColor 3px, transparent 3px, transparent 6px)'
-            }}
-          />
-        </div>
-
-        {/* Right Side Hatched Border Column */}
-        <div className="absolute right-0 top-0 w-[28px] h-full overflow-hidden sm:block hidden pointer-events-none z-10">
-          <div
-            className="absolute opacity-[0.05] inset-0 w-[28px] h-full border-l border-white"
-            style={{
-              backgroundImage: 'repeating-linear-gradient(-45deg, transparent, transparent 2px, currentColor 2px, currentColor 3px, transparent 3px, transparent 6px)'
-            }}
-          />
-        </div>
-
+      {/* Main Outer Container Frame — Full Width Utilization */}
+      <div id="main-portfolio" className="relative mx-auto w-full max-w-[1380px] px-2 sm:px-6 lg:px-10 min-h-screen">
         {/* Inner Content Area */}
-        <div className="mx-auto sm:w-[calc(100%-56px)] w-full max-w-6xl relative">
+        <div className="w-full relative">
           <main id="main-content">
             <Hero onOpenResumeModal={() => setIsResumeModalOpen(true)} />
 
@@ -77,15 +56,7 @@ export const App: React.FC = () => {
 
             <ShojiDivider />
 
-            <Projects />
-
-            <ShojiDivider />
-
-            <LeetCodeStats />
-
-            <ShojiDivider />
-
-            <TechStack />
+            <Achievements />
 
             <ShojiDivider />
 
@@ -93,7 +64,15 @@ export const App: React.FC = () => {
 
             <ShojiDivider />
 
-            <Achievements />
+            <Projects />
+
+            <ShojiDivider />
+
+            <TechStack />
+
+            <ShojiDivider />
+
+            <LeetCodeStats />
 
             <ShojiDivider />
 
@@ -107,7 +86,6 @@ export const App: React.FC = () => {
           {/* Minimal Footer */}
           <Footer />
         </div>
-
       </div>
 
       {/* Interactive Resume Modal */}

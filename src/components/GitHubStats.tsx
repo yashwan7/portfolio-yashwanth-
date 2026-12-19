@@ -132,7 +132,7 @@ export const GitHubStats: React.FC = () => {
               onClick={() => setViewMode('heatmap')}
               className={`px-2 py-0.5 rounded text-[10px] font-mono inline-flex items-center gap-1 transition-all ${
                 viewMode === 'heatmap'
-                  ? 'bg-sky-600 text-white'
+                  ? 'bg-emerald-600 text-white'
                   : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
               }`}
             >
@@ -143,7 +143,7 @@ export const GitHubStats: React.FC = () => {
               onClick={() => setViewMode('activity')}
               className={`px-2 py-0.5 rounded text-[10px] font-mono inline-flex items-center gap-1 transition-all ${
                 viewMode === 'activity'
-                  ? 'bg-sky-600 text-white'
+                  ? 'bg-emerald-600 text-white'
                   : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
               }`}
             >
@@ -157,9 +157,9 @@ export const GitHubStats: React.FC = () => {
         <div className="w-full overflow-x-auto py-1 flex justify-center">
           {viewMode === 'heatmap' ? (
             <img
-              src={`https://ghchart.rshah.org/0284c7/${username}`}
+              src={`https://ghchart.rshah.org/22c55e/${username}`}
               alt={`${username}'s GitHub Contributions`}
-              className="w-full max-w-4xl min-w-[600px] h-auto"
+              className="w-full max-w-5xl min-w-[600px] h-auto"
               loading="lazy"
               onError={(e) => {
                 (e.target as HTMLImageElement).src = `https://github-readme-activity-graph.vercel.app/graph?username=${username}&theme=github-light&hide_border=true`;
@@ -167,9 +167,9 @@ export const GitHubStats: React.FC = () => {
             />
           ) : (
             <img
-              src={`https://github-readme-activity-graph.vercel.app/graph?username=${username}&bg_color=f8fafc&color=0284c7&line=0284c7&point=0f172a&area=true&hide_border=true`}
+              src={`https://github-readme-activity-graph.vercel.app/graph?username=${username}&bg_color=f8fafc&color=16a34a&line=16a34a&point=0f172a&area=true&hide_border=true`}
               alt={`${username}'s GitHub Activity Curve`}
-              className="w-full max-w-4xl min-w-[600px] h-auto rounded"
+              className="w-full max-w-5xl min-w-[600px] h-auto rounded"
               loading="lazy"
             />
           )}
