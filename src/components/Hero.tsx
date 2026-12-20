@@ -28,15 +28,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
               {/* Red/Orange Pushpin */}
               <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-orange-400 to-red-600 border border-white/60 shadow-md" />
               <div className="w-[116px] h-[140px] sm:w-40 sm:h-48 bg-white p-1.5 sm:p-2 pb-4 sm:pb-6 rounded-sm shadow-[0_18px_40px_rgba(0,0,0,0.6)] border border-slate-200">
-                <img
-                  src="/images/pfp.jpg"
-                  alt="Yashwanth Gowda S N"
-                  className="w-full h-full object-cover object-[50%_58%] rounded-[2px]"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src =
-                      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
-                  }}
-                />
+                <div className="w-full h-full overflow-hidden rounded-[2px]">
+                  <img
+                    src="/images/pfp.jpg"
+                    alt="Yashwanth Gowda S N"
+                    className="w-full h-full object-cover object-bottom scale-[1.35] origin-[50%_78%]"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src =
+                        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
+                    }}
+                  />
+                </div>
               </div>
             </div>
 
