@@ -32,7 +32,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
                   <img
                     src="/images/pfp.jpg"
                     alt="Yashwanth Gowda S N"
-                    className="w-full h-full object-cover object-bottom scale-[1.08] origin-[50%_74%]"
+                    className="w-full h-full object-cover object-bottom"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src =
                         'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
